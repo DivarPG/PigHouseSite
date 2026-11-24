@@ -140,6 +140,12 @@ export function renderPigDetails(pig) {
                     <dt>Особая примета</dt><dd>${escapeHtml(mark)}</dd>
                 </dl>
                 <p class="pig-description">${escapeHtml(pig.description)}</p>
+                <div class="catalog-actions pig-detail-actions">
+                    <a class="btn btn-icon" href="/pigs/${encodeURIComponent(pig.id)}/edit" data-route
+                       aria-label="Редактировать" title="Редактировать">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                    </a>
+                </div>
             </article>
             <p class="form-error" role="alert"></p>
 

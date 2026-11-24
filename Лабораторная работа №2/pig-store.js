@@ -35,7 +35,13 @@ export const savePig = (id, data) => {
     const pigs = readPigs();
     const pig = {...data, id: id ?? crypto.randomUUID()};
 
-    pigs.push(pig);
+    if (id === undefined) {
+        pigs.push(pig);
+    } else {
+        const index = pigs.findIndex(item => item.id === id);
+        if (index === -1) throw new Error("Эта хрюша больше не найдена.");
+        pigs[index] = pig;
+    }
 
     savePigs(pigs);
     return pig;

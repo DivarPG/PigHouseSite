@@ -12,7 +12,7 @@ const router = () => {
         return;
     }
 
-    const pigRoute = /^\/pigs\/([a-z0-9-]+)$/.exec(path);
+    const pigRoute = /^\/pigs\/([a-z0-9-]+)(\/edit)?$/.exec(path);
     if (path !== "/pigs" && !pigRoute) {
         main.innerHTML = '<h1>Страница не найдена</h1><a href="/" data-route>На главную</a>';
         return;
@@ -43,7 +43,12 @@ const router = () => {
         return;
     }
 
+    if (pigRoute[2]) {
+        main.innerHTML = renderPigForm(pig);
+        main.querySelector("form").addEventListener("submit", event => submitPig(event, pig.id));
+    } else {
         main.innerHTML = renderPigDetails(pig);
+    }
 }
 
 const navigate = (url, replace = false) => {
