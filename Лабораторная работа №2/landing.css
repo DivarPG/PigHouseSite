@@ -214,3 +214,13 @@ html {
 .site-footer p {
     margin: 0;
 }
+
+.site-header a[data-route]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+.card,
+
+.facts dd {
+    overflow-wrap: anywhere;
+}

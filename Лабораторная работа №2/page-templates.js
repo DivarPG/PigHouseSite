@@ -1,0 +1,71 @@
+export const landingHTML = `
+    <!-- Hero -->
+    <section class="hero" aria-label="hero-title">
+        <div>
+            <h1 id="hero-title">Всё о хрюшах</h1>
+            <p>Мини-пиги умные, чистоплотные и очень любопытные. Знакомьтесь с ними поближе.</p>
+        </div>
+
+        <svg class="hero__art" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+            <g stroke-linejoin="round" stroke-width="12" class="pig-ear">
+                <polygon points="55,75 50,25 100,45"/>
+                <polygon points="185,75 190,25 140,45"/>
+            </g>
+            <ellipse class="pig-head" cx="120" cy="120" rx="85" ry="80"/>
+            <circle class="pig-cheek" cx="62" cy="138" r="13"/>
+            <circle class="pig-cheek" cx="178" cy="138" r="13"/>
+            <circle class="pig-eye" cx="88" cy="105" r="8"/>
+            <circle class="pig-eye" cx="152" cy="105" r="8"/>
+            <ellipse class="pig-snout" cx="120" cy="140" rx="40" ry="29"/>
+            <ellipse class="pig-nostril" cx="107" cy="140" rx="5" ry="9"/>
+            <ellipse class="pig-nostril" cx="133" cy="140" rx="5" ry="9"/>
+        </svg>
+    </section>
+
+    <!-- Слайдер -->
+    <section class="section" aria-label="facts-title">
+        <h2 id="facts-title">Интересно знать</h2>
+
+        <simple-carousel aria-label="Интересные факты о хрюшах">
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Умницы</strong>
+                    <span>Хрюши быстро учат команды и узнают своё имя.</span>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Грязевые ванны</strong>
+                    <span>Свиньи почти не потеют, поэтому в жару охлаждаются в воде и грязи.</span>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Долгая дружба</strong>
+                    <span>Мини-пиги живут 12–20 лет.</span>
+                </div>
+            </div>
+        </simple-carousel>
+    </section>
+
+    <!-- Аккордеон -->
+    <section class="section" id="faq" aria-label="faq-title">
+        <h2 id="faq-title">Частые вопросы</h2>
+
+        <my-accordion>
+            <my-accordion-item>
+                <span slot="title">Правда, что мини-пиги не вырастают?</span>
+                <p slot="content">Нет, «карманных» свиней не существует. Мини-пиги растут до 3–4 лет и обычно весят 30–70 кг.</p>
+            </my-accordion-item>
+            <my-accordion-item>
+                <span slot="title">Чем кормить хрюшу?</span>
+                <p slot="content">Специальным кормом для мини-пигов, овощами и зеленью. Сладкое и еду со стола лучше исключить.</p>
+            </my-accordion-item>
+            <my-accordion-item>
+                <span slot="title">Ладят ли хрюши с кошками и собаками?</span>
+                <p slot="content">Чаще всего да, но знакомить их нужно постепенно и на нейтральной территории.</p>
+            </my-accordion-item>
+        </my-accordion>
+    </section>
+`;
+
