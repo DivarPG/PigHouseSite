@@ -47,6 +47,11 @@ export const savePig = (id, data) => {
     return pig;
 }
 
+export const deletePig = (id) => {
+    const pigs = readPigs();
+    savePigs(pigs.filter(pig => pig.id !== id));
+}
+
 export const readPigForm = (form) => {
     const fields = new FormData(form);
     const name = readText(fields, "name", "Имя", 60, true);

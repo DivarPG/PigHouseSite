@@ -145,10 +145,22 @@ export function renderPigDetails(pig) {
                        aria-label="Редактировать" title="Редактировать">
                         <span class="material-symbols-outlined" aria-hidden="true">edit</span>
                     </a>
+                    <button class="btn btn-icon btn-danger" type="button" data-delete
+                            aria-label="Удалить запись" title="Удалить запись">
+                        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                    </button>
                 </div>
             </article>
             <p class="form-error" role="alert"></p>
 
+            <dialog class="pig-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+                <h2 id="delete-title">Удалить запись?</h2>
+                <p id="delete-description">«${escapeHtml(pig.name)}» исчезнет из каталога. Отменить удаление нельзя.</p>
+                <form class="catalog-actions pig-dialog-actions" method="dialog">
+                    <button class="btn btn-text" value="cancel" autofocus>Отмена</button>
+                    <button class="btn btn-danger" value="delete">Удалить</button>
+                </form>
+            </dialog>
         </section>
     `;
 }

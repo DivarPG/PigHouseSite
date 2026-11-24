@@ -1,5 +1,5 @@
 import {landingHTML, renderCatalog, renderPigDetails, renderPigForm} from "./page-templates.js";
-import {readPigs, savePig, readPigForm} from "./pig-store.js";
+import {readPigs, savePig, deletePig, readPigForm} from "./pig-store.js";
 
 const main = document.querySelector("#main");
 
@@ -48,6 +48,14 @@ const router = () => {
         main.querySelector("form").addEventListener("submit", event => submitPig(event, pig.id));
     } else {
         main.innerHTML = renderPigDetails(pig);
+        const dialog = main.querySelector(".pig-dialog");
+        main.querySelector("[data-delete]").addEventListener("click", () => {
+            dialog.returnValue = "";
+            dialog.showModal();
+        });
+        dialog.addEventListener("close", () => {
+            if (dialog.returnValue === "delete") removePig(pig);
+        });
     }
 }
 
@@ -70,6 +78,15 @@ const submitPig = (event, id) => {
         feedback.textContent = error instanceof DOMException
             ? "Не удалось сохранить запись в браузере."
             : error.message;
+    }
+}
+
+const removePig = (pig) => {
+    try {
+        deletePig(pig.id);
+        navigate("/pigs", true);
+    } catch {
+        main.querySelector("[role=alert]").textContent = "Не удалось удалить запись.";
     }
 }
 

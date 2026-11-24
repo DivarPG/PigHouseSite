@@ -295,6 +295,11 @@ html {
     cursor: pointer;
 }
 
+.catalog-actions .btn-danger {
+    background-color: var(--error-container);
+    color: var(--on-error-container);
+}
+
 .pig-form {
     display: grid;
     gap: 1rem;
@@ -416,7 +421,9 @@ html {
     display: grid;
     gap: 0.75rem 1rem;
 }
-.pig-form-actions {
+
+.pig-form-actions,
+.pig-dialog-actions {
     justify-content: flex-end;
 }
 
@@ -433,4 +440,38 @@ html {
     .pig-field-wide {
         grid-column: 1 / -1;
     }
+}
+
+.pig-dialog {
+    inline-size: min(100% - 2rem, 25rem);
+    max-block-size: calc(100% - 2rem);
+    padding: clamp(1rem, 5vw, 1.5rem);
+    border: 0;
+    border-radius: 1.5rem;
+    color: var(--on-surface);
+    background-color: var(--surface-container-high);
+    overflow-wrap: anywhere;
+}
+
+.pig-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--scrim) 48%, transparent);
+}
+
+.pig-dialog h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.pig-dialog p {
+    margin: 0.75rem 0 0;
+    color: var(--on-surface-variant);
+}
+
+.pig-dialog-actions {
+    margin-block: 1.25rem 0;
+}
+
+.catalog-actions .btn-text {
+    color: var(--primary);
+    background-color: transparent;
 }
