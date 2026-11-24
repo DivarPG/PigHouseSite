@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220">
+  <style>
+    svg {
+      --pig-accent: #ffb3b4;
+      --pig-head: #ffdad9;
+      --pig-features: #733336;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --pig-accent: #8f4a4c;
+        --pig-head: #733336;
+        --pig-features: #ffdad9;
+      }
+    }
+  </style>
+  <g fill="var(--pig-accent)" stroke="var(--pig-accent)" stroke-linejoin="round" stroke-width="12">
+    <polygon points="55,75 50,25 100,45"/>
+    <polygon points="185,75 190,25 140,45"/>
+  </g>
+  <ellipse fill="var(--pig-head)" cx="120" cy="120" rx="85" ry="80"/>
+  <g fill="var(--pig-accent)" opacity="0.6">
+    <circle cx="62" cy="138" r="13"/>
+    <circle cx="178" cy="138" r="13"/>
+  </g>
+  <g fill="var(--pig-features)">
+    <circle cx="88" cy="105" r="8"/>
+    <circle cx="152" cy="105" r="8"/>
+  </g>
+  <ellipse fill="var(--pig-accent)" cx="120" cy="140" rx="40" ry="29"/>
+  <g fill="var(--pig-features)">
+    <ellipse cx="107" cy="140" rx="5" ry="9"/>
+    <ellipse cx="133" cy="140" rx="5" ry="9"/>
+  </g>
+</svg>
