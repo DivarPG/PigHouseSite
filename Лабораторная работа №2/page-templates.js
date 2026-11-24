@@ -118,6 +118,9 @@ export function renderCatalog(pigs) {
     return `
         <section class="section" id="pigs" aria-labelledby="pigs-title">
             <h1 id="pigs-title">Наши хрюши</h1>
+            <div class="catalog-actions">
+                <a class="btn" href="/pigs/new" data-route>Добавить хрюшу</a>
+            </div>
             <div class="grid">${cards}</div>
         </section>
     `;
@@ -144,3 +147,53 @@ export function renderPigDetails(pig) {
     `;
 }
 
+export function renderPigForm(pig) {
+    const title = pig ? "Редактирование хрюши" : "Добавление хрюши";
+    const cancelUrl = pig ? `/pigs/${encodeURIComponent(pig.id)}` : "/pigs";
+    return `
+        <section class="section pig-page">
+            <h1>${title}</h1>
+
+            <form class="pig-form pig-panel">
+                <fieldset>
+                    <legend>Основное</legend>
+                    <div class="pig-form-fields">
+                        <label class="pig-field-wide">Имя
+                            <input name="name" required maxlength="60" value="${escapeHtml(pig?.name ?? "")}">
+                        </label>
+                        <label>Возраст (в месяцах)
+                            <input name="ageMonths" type="number" required min="0" max="360" step="1"
+                                   value="${escapeHtml(pig?.ageMonths ?? "")}">
+                        </label>
+                        <label>Вес (кг)
+                            <input name="weightKg" type="number" required min="0.1" max="500" step="any"
+                                   value="${escapeHtml(pig?.weightKg ?? "")}">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Внешность</legend>
+                    <div class="pig-form-fields">
+                        <label>Окрас
+                            <input name="color" required maxlength="80" value="${escapeHtml(pig?.appearance.color ?? "")}">
+                        </label>
+                        <label>Особая примета
+                            <input name="distinctiveMark" maxlength="160"
+                                   value="${escapeHtml(pig?.appearance.distinctiveMark ?? "")}">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label>Описание
+                    <textarea name="description" maxlength="1000" rows="4">${escapeHtml(pig?.description ?? "")}</textarea>
+                </label>
+                <p class="form-error" role="alert"></p>
+                <div class="catalog-actions pig-form-actions">
+                    <a href="${cancelUrl}" data-route>Отмена</a>
+                    <button class="btn" type="submit">Сохранить</button>
+                </div>
+            </form>
+        </section>
+    `;
+}

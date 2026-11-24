@@ -228,6 +228,14 @@ html {
     line-height: 1.15;
 }
 
+.catalog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-block: 1rem;
+}
+
 /* Текстовые действия и ссылки сохраняют один цвет после посещения. */
 #main a[data-route]:not(.btn) {
     display: inline-flex;
@@ -250,9 +258,10 @@ html {
     text-decoration-thickness: 0.07em;
     text-underline-offset: 0.2em;
 }
-#main a[data-route]:focus-visible,
 
-.site-header a[data-route]:focus-visible {
+#main a[data-route]:focus-visible,
+.site-header a[data-route]:focus-visible,
+.catalog-actions button:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
@@ -265,10 +274,89 @@ html {
     #main .card h3 a[data-route]:hover {
         text-decoration-thickness: 0.12em;
     }
+
+    .catalog-actions .btn:hover {
+        box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 8%, transparent);
+    }
 }
 
 #main a[data-route]:not(.btn):active {
     background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.catalog-actions .btn:active {
+    box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.catalog-actions button.btn {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pig-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.pig-form label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--on-surface-variant);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pig-form label:focus-within {
+    color: var(--primary);
+}
+
+.pig-form input,
+.pig-form textarea {
+    inline-size: 100%;
+    min-block-size: var(--target);
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--outline);
+    border-radius: 0.25rem;
+    color: var(--on-surface);
+    background-color: var(--surface);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.pig-form input:focus,
+.pig-form textarea:focus {
+    border-color: var(--primary);
+    outline: 1px solid var(--primary);
+    outline-offset: 0;
+}
+
+.pig-form input:user-invalid,
+.pig-form textarea:user-invalid {
+    border-color: var(--error);
+}
+
+.pig-form input:user-invalid:focus,
+.pig-form textarea:user-invalid:focus {
+    outline-color: var(--error);
+}
+
+.pig-form textarea {
+    resize: vertical;
+}
+
+.form-error:not(:empty) {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-m);
+    color: var(--on-error-container);
+    background-color: var(--error-container);
+}
+
+.form-error:empty {
+    display: none;
 }
 
 .card,
@@ -290,6 +378,47 @@ html {
     background-color: var(--surface-container-low);
 }
 
+.pig-panel .catalog-actions {
+    margin-block-end: 0;
+}
+
 .pig-panel .facts {
     grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+}
+
+.pig-form fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pig-form legend {
+    padding: 0;
+    margin-block-end: 0.65rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.pig-form-fields {
+    display: grid;
+    gap: 0.75rem 1rem;
+}
+.pig-form-actions {
+    justify-content: flex-end;
+}
+
+.pig-form-actions {
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--outline-variant);
+}
+
+@media (min-width: 36em) {
+    .pig-form-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pig-field-wide {
+        grid-column: 1 / -1;
+    }
 }

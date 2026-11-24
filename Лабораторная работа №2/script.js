@@ -1,5 +1,5 @@
-import {landingHTML, renderCatalog, renderPigDetails} from "./page-templates.js";
-import {readPigs} from "./pig-store.js";
+import {landingHTML, renderCatalog, renderPigDetails, renderPigForm} from "./page-templates.js";
+import {readPigs, savePig, readPigForm} from "./pig-store.js";
 
 const main = document.querySelector("#main");
 
@@ -31,6 +31,12 @@ const router = () => {
         return;
     }
 
+    if (path === "/pigs/new") {
+        main.innerHTML = renderPigForm();
+        main.querySelector("form").addEventListener("submit", submitPig);
+        return;
+    }
+
     const pig = pigs.find(item => item.id === pigRoute[1]);
     if (!pig) {
         main.innerHTML = '<h1>Хрюша не найдена</h1><a href="/pigs" data-route>В каталог</a>';
@@ -47,6 +53,19 @@ const navigate = (url, replace = false) => {
     }
     if (!location.hash) window.scrollTo(0, 0);
     router();
+}
+
+const submitPig = (event, id) => {
+    event.preventDefault();
+    const feedback = main.querySelector("[role=alert]");
+    try {
+        const pig = savePig(id, readPigForm(event.currentTarget));
+        navigate(`/pigs/${pig.id}`, true);
+    } catch (error) {
+        feedback.textContent = error instanceof DOMException
+            ? "Не удалось сохранить запись в браузере."
+            : error.message;
+    }
 }
 
 document.addEventListener("click", event => {
