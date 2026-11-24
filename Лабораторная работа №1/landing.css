@@ -27,3 +27,69 @@ html {
     top: 1rem;
 }
 
+/* ---------- Кнопка ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target);
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        box-shadow: inset 0 0 0 999px rgb(0 0 0 / 0.08);
+    }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 1.75rem;
+    background-color: var(--surface-container-low);
+}
+
+.hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 1.2rem + 4vw, 3.75rem);
+    line-height: 1.1;
+}
+
+.hero p {
+    max-width: 30rem;
+    margin: 0 0 1.5rem;
+    color: var(--on-surface-variant);
+    font-size: 1.125rem;
+}
+
+.hero__art {
+    justify-self: center;
+    width: min(100%, 16rem);
+    height: auto;
+}
+
+/* Хрюша нарисована цветами темы, поэтому меняется вместе с ней */
+.pig-ear     { fill: var(--inverse-primary); stroke: var(--inverse-primary); }
+.pig-head    { fill: var(--primary-container); }
+.pig-cheek   { fill: var(--inverse-primary); opacity: 0.6; }
+.pig-snout   { fill: var(--inverse-primary); }
+.pig-eye,
+.pig-nostril { fill: var(--on-primary-container); }
+
+@media (min-width: 48em) {
+    .hero {
+        grid-template-columns: 1.3fr 1fr;
+    }
+}
+
