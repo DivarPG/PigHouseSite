@@ -1,5 +1,5 @@
 import {landingHTML, renderCatalog, renderPigDetails} from "./page-templates.js";
-import {pigs as initialPigs} from "./pigs.js";
+import {readPigs} from "./pig-store.js";
 
 const main = document.querySelector("#main");
 
@@ -18,7 +18,13 @@ const router = () => {
         return;
     }
 
-    const pigs = initialPigs;
+    let pigs;
+    try {
+        pigs = readPigs();
+    } catch {
+        main.innerHTML = '<h1>Каталог недоступен</h1><p>Не удалось прочитать данные из хранилища браузера.</p>';
+        return;
+    }
 
     if (path === "/pigs") {
         main.innerHTML = renderCatalog(pigs);
