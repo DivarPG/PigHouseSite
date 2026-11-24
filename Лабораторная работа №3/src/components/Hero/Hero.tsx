@@ -9,6 +9,9 @@ export const Hero = () => {
             Мини-пиги умные, чистоплотные и очень любопытные. Знакомьтесь с ними
             поближе.
           </p>
+          <a className="btn" href="/pigs">
+            Смотреть хрюш
+          </a>
         </div>
 
         <img className="hero__art" src={heroPig} alt="" />
