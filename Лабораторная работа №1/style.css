@@ -1,0 +1,108 @@
+:root {
+    color-scheme: light;
+
+    /* --- Размеры и отступы --- */
+    --gutter: clamp(1rem, 4vw, 1.5rem);
+    --content-max: 45rem;
+    --target: 3rem;
+    --radius-m: 0.75rem;
+    --radius-l: 1rem;
+
+    /* --- Анимация --- */
+    --motion: 0.25s ease;
+    --color-transition:
+            background-color var(--motion),
+            color var(--motion),
+            border-color var(--motion);
+
+    /* --- Цвета: светлая тема --- */
+    --primary: rgb(143 74 76);
+    --on-primary: rgb(255 255 255);
+    --primary-container: rgb(255 218 217);
+    --on-primary-container: rgb(115 51 54);
+
+    --secondary: rgb(119 86 86);
+    --on-secondary: rgb(255 255 255);
+    --secondary-container: rgb(255 218 217);
+    --on-secondary-container: rgb(93 63 63);
+
+    --tertiary: rgb(117 90 47);
+    --on-tertiary: rgb(255 255 255);
+    --tertiary-container: rgb(255 221 175);
+    --on-tertiary-container: rgb(91 66 26);
+
+    --error: rgb(186 26 26);
+    --on-error: rgb(255 255 255);
+    --error-container: rgb(255 218 214);
+    --on-error-container: rgb(147 0 10);
+
+    --background: rgb(255 248 247);
+    --on-background: rgb(34 25 25);
+    --surface: rgb(255 248 247);
+    --on-surface: rgb(34 25 25);
+    --surface-variant: rgb(244 221 221);
+    --on-surface-variant: rgb(82 67 67);
+
+    --surface-container-lowest: rgb(255 255 255);
+    --surface-container-low: rgb(255 240 240);
+    --surface-container: rgb(252 234 233);
+    --surface-container-high: rgb(246 228 227);
+    --surface-container-highest: rgb(240 222 222);
+
+    --outline: rgb(133 115 115);
+    --outline-variant: rgb(215 193 193);
+
+    --shadow: rgb(0 0 0);
+    --scrim: rgb(0 0 0);
+
+    --inverse-surface: rgb(56 46 46);
+    --inverse-on-surface: rgb(255 237 236);
+    --inverse-primary: rgb(255 179 180);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    transition: var(--color-transition);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-size: clamp(112.5%, 105% + 0.5vw, 125%);
+}
+
+body {
+    margin: 0;
+    padding-inline: var(--gutter);
+    background-color: var(--background);
+    color: var(--on-background);
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.page-container {
+    max-width: var(--content-max);
+    margin-inline: auto;
+}
+
+.material-symbols-outlined,
+.accordion-icon {
+    font-family: 'Material Symbols Outlined';
+    font-size: 1.5rem;
+    line-height: 1;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
