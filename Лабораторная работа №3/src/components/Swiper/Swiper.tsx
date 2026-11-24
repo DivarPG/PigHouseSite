@@ -25,6 +25,14 @@ export const Swiper = () => {
     <>
       <div className="carousel">
         <SwiperItem title={activeFact.title} text={activeFact.text} />
+        <button
+          className="carousel-btn next material-symbols-outlined"
+          aria-label="Следующий слайд"
+          aria-hidden="true"
+          onClick={() => setActiveIndex((index) => (index + 1) % facts.length)}
+        >
+          chevron_right
+        </button>
         <SwiperPagination
           pageCount={facts.length}
           activeIndex={activeIndex}

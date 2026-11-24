@@ -28,6 +28,35 @@
     text-align: center;
 }
 
+/* --- Кнопки --- */
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--target);
+    height: var(--target);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: var(--surface-container-high);
+    color: var(--on-surface);
+    cursor: pointer;
+}
+
+.carousel-btn.prev { left: 0.5rem; }
+.carousel-btn.next { right: 0.5rem; }
+
+@media (hover: hover) {
+    .carousel-btn:hover {
+        background-color: var(--surface-container-highest);
+    }
+}
+
 /* --- Пагинация --- */
 
 .carousel-pagination {
