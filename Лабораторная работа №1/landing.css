@@ -105,6 +105,24 @@ html {
     line-height: 1.2;
 }
 
+/* ---------- Слайд ---------- */
+
+.slide-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.slide-text strong {
+    font-size: 1.25em;
+}
+
+.slide-text span {
+    color: var(--on-surface-variant);
+    font-size: 0.85em;
+}
+
 /* ---------- Карточки хрюш ---------- */
 
 .grid {

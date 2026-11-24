@@ -7,6 +7,7 @@
     <title>Хрюшкин дом</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Swiper/swiper.css">
     <link rel="stylesheet" href="landing.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +43,33 @@
         </svg>
     </section>
 
-<!-- Каталог -->
+    <!-- Слайдер -->
+    <section class="section" aria-label="facts-title">
+        <h2 id="facts-title">Интересно знать</h2>
+
+        <simple-carousel aria-label="Интересные факты о хрюшах">
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Умницы</strong>
+                    <span>Хрюши быстро учат команды и узнают своё имя.</span>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Грязевые ванны</strong>
+                    <span>Свиньи почти не потеют, поэтому в жару охлаждаются в воде и грязи.</span>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="slide-text">
+                    <strong>Долгая дружба</strong>
+                    <span>Мини-пиги живут 12–20 лет.</span>
+                </div>
+            </div>
+        </simple-carousel>
+    </section>
+
+    <!-- Каталог -->
     <section class="section" id="pigs" aria-label="pigs-title">
         <h2 id="pigs-title">Наши хрюши</h2>
 
@@ -84,5 +111,6 @@
 
 </main>
 
+<script src="Swiper/swiper.js"></script>
 </body>
 </html>
