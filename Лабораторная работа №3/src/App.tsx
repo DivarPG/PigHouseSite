@@ -1,2 +1,9 @@
-import { LandingPage } from "./pages/LandingPage.tsx";
-export default function App() { return <LandingPage />; }
+import { useRoutes } from "./hooks/useRoutes.tsx";
+import { BrowserRouter } from "react-router";
+
+function App() {
+  const routes = useRoutes();
+  return <BrowserRouter>{routes}</BrowserRouter>;
+}
+
+export default App;
