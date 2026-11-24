@@ -1,4 +1,4 @@
-import {landingHTML, renderCatalog} from "./page-templates.js";
+import {landingHTML, renderCatalog, renderPigDetails} from "./page-templates.js";
 import {pigs as initialPigs} from "./pigs.js";
 
 const main = document.querySelector("#main");
@@ -25,7 +25,13 @@ const router = () => {
         return;
     }
 
-    main.innerHTML = '<h1>Страница не найдена</h1><a href="/" data-route>На главную</a>';
+    const pig = pigs.find(item => item.id === pigRoute[1]);
+    if (!pig) {
+        main.innerHTML = '<h1>Хрюша не найдена</h1><a href="/pigs" data-route>В каталог</a>';
+        return;
+    }
+
+        main.innerHTML = renderPigDetails(pig);
 }
 
 const navigate = (url, replace = false) => {

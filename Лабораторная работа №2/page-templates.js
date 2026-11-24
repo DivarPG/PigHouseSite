@@ -101,7 +101,7 @@ function formatAge(months) {
 function renderPigCard(pig) {
     return `
         <article class="card">
-            <h3>${escapeHtml(pig.name)}</h3>
+            <h3><a href="/pigs/${encodeURIComponent(pig.id)}" data-route>${escapeHtml(pig.name)}</a></h3>
             <dl class="facts">
                 <dt>Возраст</dt><dd>${formatAge(pig.ageMonths)}</dd>
                 <dt>Вес</dt><dd>${escapeHtml(pig.weightKg)} кг</dd>
@@ -119,6 +119,27 @@ export function renderCatalog(pigs) {
         <section class="section" id="pigs" aria-labelledby="pigs-title">
             <h1 id="pigs-title">Наши хрюши</h1>
             <div class="grid">${cards}</div>
+        </section>
+    `;
+}
+
+export function renderPigDetails(pig) {
+    const mark = pig.appearance.distinctiveMark || "Не указана";
+    return `
+        <section class="section pig-page">
+            <h1>${escapeHtml(pig.name)}</h1>
+
+            <article class="card pig-panel">
+                <dl class="facts">
+                    <dt>Возраст</dt><dd>${formatAge(pig.ageMonths)}</dd>
+                    <dt>Вес</dt><dd>${escapeHtml(pig.weightKg)} кг</dd>
+                    <dt>Окрас</dt><dd>${escapeHtml(pig.appearance.color)}</dd>
+                    <dt>Особая примета</dt><dd>${escapeHtml(mark)}</dd>
+                </dl>
+                <p class="pig-description">${escapeHtml(pig.description)}</p>
+            </article>
+            <p class="form-error" role="alert"></p>
+
         </section>
     `;
 }
