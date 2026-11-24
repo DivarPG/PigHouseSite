@@ -1,0 +1,30 @@
+.carousel {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 1rem auto;
+    overflow: hidden;
+    border-radius: var(--radius-l);
+    background-color: var(--surface-container-low);
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    transition: var(--color-transition), transform var(--motion);
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(10rem, 40vw, 14rem);
+    padding: 1rem 4rem 2.5rem;
+    background-color: var(--surface-container-low);
+    color: var(--on-surface);
+    font-size: clamp(1.125rem, 1rem + 1.5vw, 1.5rem);
+    text-align: center;
+}
+
