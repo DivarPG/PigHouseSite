@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import "./ThemeToggle.css";
 
 export const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(
+    () => localStorage.getItem("isDark") === "true",
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark-mode", isDark);
+    localStorage.setItem("isDark", String(isDark));
   }, [isDark]);
 
   return (
