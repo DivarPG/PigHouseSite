@@ -1,0 +1,23 @@
+theme-toggle {
+    display: inline-flex;
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: none;
+    color: var(--on-surface);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .theme-toggle-btn:hover {
+        background-color: var(--surface-container-high);
+    }
+}
