@@ -11,3 +11,7 @@ export type CreatePigDto = {
   appearance: PigAppearanceDto;
 };
 
+export type PigDto = CreatePigDto & {
+  id: string;
+};
+
