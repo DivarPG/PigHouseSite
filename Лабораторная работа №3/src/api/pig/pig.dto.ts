@@ -15,3 +15,4 @@ export type PigDto = CreatePigDto & {
   id: string;
 };
 
+export type UpdatePigDto = Partial<CreatePigDto>;
