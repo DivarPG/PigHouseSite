@@ -3,3 +3,11 @@ export type PigAppearanceDto = {
   distinctiveMark: string;
 };
 
+export type CreatePigDto = {
+  name: string;
+  ageMonths: number;
+  weightKg: number;
+  description: string;
+  appearance: PigAppearanceDto;
+};
+
