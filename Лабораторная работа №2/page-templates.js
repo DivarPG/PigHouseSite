@@ -4,6 +4,7 @@ export const landingHTML = `
         <div>
             <h1 id="hero-title">Всё о хрюшах</h1>
             <p>Мини-пиги умные, чистоплотные и очень любопытные. Знакомьтесь с ними поближе.</p>
+            <a class="btn" href="/pigs" data-route>Смотреть хрюш</a>
         </div>
 
         <svg class="hero__art" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
@@ -68,4 +69,57 @@ export const landingHTML = `
         </my-accordion>
     </section>
 `;
+
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+const monthFormat = new Intl.NumberFormat("ru", {
+    style: "unit",
+    unit: "month",
+    unitDisplay: "long",
+});
+
+const yearFormat = new Intl.NumberFormat("ru", {
+    style: "unit",
+    unit: "year",
+    unitDisplay: "long",
+});
+
+function formatAge(months) {
+    if (months >= 12 && months % 12 === 0) {
+        return yearFormat.format(months / 12);
+    }
+    return monthFormat.format(months);
+}
+
+function renderPigCard(pig) {
+    return `
+        <article class="card">
+            <h3>${escapeHtml(pig.name)}</h3>
+            <dl class="facts">
+                <dt>Возраст</dt><dd>${formatAge(pig.ageMonths)}</dd>
+                <dt>Вес</dt><dd>${escapeHtml(pig.weightKg)} кг</dd>
+                <dt>Окрас</dt><dd>${escapeHtml(pig.appearance.color)}</dd>
+            </dl>
+            <p>${escapeHtml(pig.description)}</p>
+        </article>
+    `;
+}
+
+export function renderCatalog(pigs) {
+    const cards = pigs.map(renderPigCard).join("") || "<p>В каталоге пока нет хрюш.</p>";
+
+    return `
+        <section class="section" id="pigs" aria-labelledby="pigs-title">
+            <h1 id="pigs-title">Наши хрюши</h1>
+            <div class="grid">${cards}</div>
+        </section>
+    `;
+}
 

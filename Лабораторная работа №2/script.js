@@ -1,4 +1,5 @@
-import {landingHTML} from "./page-templates.js";
+import {landingHTML, renderCatalog} from "./page-templates.js";
+import {pigs as initialPigs} from "./pigs.js";
 
 const main = document.querySelector("#main");
 
@@ -8,6 +9,19 @@ const router = () => {
     if (path === "/" || path === "/index.html") {
         main.innerHTML = landingHTML;
         if (location.hash === "#faq") main.querySelector("#faq")?.scrollIntoView();
+        return;
+    }
+
+    const pigRoute = /^\/pigs\/([a-z0-9-]+)$/.exec(path);
+    if (path !== "/pigs" && !pigRoute) {
+        main.innerHTML = '<h1>Страница не найдена</h1><a href="/" data-route>На главную</a>';
+        return;
+    }
+
+    const pigs = initialPigs;
+
+    if (path === "/pigs") {
+        main.innerHTML = renderCatalog(pigs);
         return;
     }
 
