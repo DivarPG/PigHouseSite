@@ -1,11 +1,19 @@
 import { Accordion } from "../components/Accordion/Accordion.tsx";
 import { Swiper } from "../components/Swiper/Swiper.tsx";
 import { Header } from "../components/Header/Header.tsx";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 import { Hero } from "../components/Hero/Hero.tsx";
 
 export const LandingPage = () => {
   const faqRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.scrollToFaq) {
+      faqRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [location]);
 
   return (
     <>
