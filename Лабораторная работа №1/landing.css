@@ -27,6 +27,48 @@ html {
     top: 1rem;
 }
 
+/* ---------- Шапка ---------- */
+
+.site-header {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    gap: 0.5rem 1rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--on-surface);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    color: var(--on-surface-variant);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+@media (hover: hover) {
+    .site-nav a:hover {
+        background-color: var(--surface-container-high);
+        color: var(--on-surface);
+    }
+}
+
 /* ---------- Кнопка ---------- */
 
 .btn {
@@ -159,3 +201,16 @@ html {
 .facts dt { color: var(--on-surface-variant); }
 .facts dd { margin: 0; font-weight: 500; }
 
+/* ---------- Подвал ---------- */
+
+.site-footer {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+}
+
+.site-footer p {
+    margin: 0;
+}
