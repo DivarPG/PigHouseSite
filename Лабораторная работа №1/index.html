@@ -7,6 +7,7 @@
     <title>Хрюшкин дом</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Accordion/accordion.css">
     <link rel="stylesheet" href="Swiper/swiper.css">
     <link rel="stylesheet" href="landing.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,8 +110,28 @@
         </div>
     </section>
 
+    <!-- Аккордеон -->
+    <section class="section" id="faq" aria-label="faq-title">
+        <h2 id="faq-title">Частые вопросы</h2>
+
+        <my-accordion>
+            <my-accordion-item>
+                <span slot="title">Правда, что мини-пиги не вырастают?</span>
+                <p slot="content">Нет, «карманных» свиней не существует. Мини-пиги растут до 3–4 лет и обычно весят 30–70 кг.</p>
+            </my-accordion-item>
+            <my-accordion-item>
+                <span slot="title">Чем кормить хрюшу?</span>
+                <p slot="content">Специальным кормом для мини-пигов, овощами и зеленью. Сладкое и еду со стола лучше исключить.</p>
+            </my-accordion-item>
+            <my-accordion-item>
+                <span slot="title">Ладят ли хрюши с кошками и собаками?</span>
+                <p slot="content">Чаще всего да, но знакомить их нужно постепенно и на нейтральной территории.</p>
+            </my-accordion-item>
+        </my-accordion>
+    </section>
 </main>
 
+<script src="Accordion/accordion.js"></script>
 <script src="Swiper/swiper.js"></script>
 </body>
 </html>
