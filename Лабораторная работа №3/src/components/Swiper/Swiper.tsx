@@ -26,6 +26,14 @@ export const Swiper = () => {
       <div className="carousel">
         <SwiperItem title={activeFact.title} text={activeFact.text} />
         <button
+          className="carousel-btn prev material-symbols-outlined"
+          aria-label="Предыдущий слайд"
+          aria-hidden="true"
+          onClick={() => setActiveIndex((index) => (index - 1) % facts.length)}
+        >
+          chevron_left
+        </button>
+        <button
           className="carousel-btn next material-symbols-outlined"
           aria-label="Следующий слайд"
           aria-hidden="true"
