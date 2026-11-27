@@ -1,10 +1,10 @@
 import { Link } from "react-router";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import type { CreatePigDto } from "../../api/pig/pig.dto.ts";
 import "./PigForm.css";
 
 interface PigFormProps {
-  initialValues: CreatePigDto;
+  initialValues?: CreatePigDto;
   cancelUrl: string;
   onSubmit: (data: CreatePigDto) => Promise<void>;
   isSubmitting: boolean;
@@ -12,7 +12,7 @@ interface PigFormProps {
 }
 
 export const PigForm = (props: PigFormProps) => {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (props.isSubmitting) return;
@@ -45,7 +45,7 @@ export const PigForm = (props: PigFormProps) => {
               name="name"
               required
               maxLength={60}
-              defaultValue={props.initialValues.name}
+              defaultValue={props.initialValues?.name}
             />
           </label>
 
@@ -58,7 +58,7 @@ export const PigForm = (props: PigFormProps) => {
               min={0}
               max={360}
               step={1}
-              defaultValue={props.initialValues.ageMonths}
+              defaultValue={props.initialValues?.ageMonths}
             />
           </label>
 
@@ -71,7 +71,7 @@ export const PigForm = (props: PigFormProps) => {
               min={0.1}
               max={500}
               step="any"
-              defaultValue={props.initialValues.weightKg}
+              defaultValue={props.initialValues?.weightKg}
             />
           </label>
         </div>
@@ -87,7 +87,7 @@ export const PigForm = (props: PigFormProps) => {
               name="color"
               required
               maxLength={80}
-              defaultValue={props.initialValues.appearance.color}
+              defaultValue={props.initialValues?.appearance.color}
             />
           </label>
 
@@ -96,7 +96,7 @@ export const PigForm = (props: PigFormProps) => {
             <input
               name="distinctiveMark"
               maxLength={160}
-              defaultValue={props.initialValues.appearance.distinctiveMark}
+              defaultValue={props.initialValues?.appearance.distinctiveMark}
             />
           </label>
         </div>
@@ -109,7 +109,7 @@ export const PigForm = (props: PigFormProps) => {
           maxLength={1000}
           rows={4}
           disabled={props.isSubmitting}
-          defaultValue={props.initialValues.description}
+          defaultValue={props.initialValues?.description}
         />
       </label>
 
