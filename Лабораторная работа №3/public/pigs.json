@@ -1,13 +1,1 @@
-[
-  {
-    "id": "pukhlya",
-    "name": "Пухля",
-    "ageMonths": 3,
-    "weightKg": 7,
-    "description": "Поросёнок из Гравити Фолз",
-    "appearance": {
-      "color": "Светло-розовый",
-      "distinctiveMark": "Тёмно-розовые пятнышки на спине и боках"
-    }
-  }
-]
+
