@@ -1,0 +1,53 @@
+.pig-dialog {
+    box-sizing: border-box;
+    inline-size: min(100% - 2rem, 25rem);
+    max-block-size: calc(100% - 2rem);
+    margin: auto;
+    padding: clamp(1rem, 5vw, 1.5rem);
+    border: 0;
+    border-radius: 1.5rem;
+    color: var(--on-surface);
+    background-color: var(--surface-container-high);
+    overflow-wrap: anywhere;
+}
+
+.pig-dialog::backdrop {
+    background-color: rgb(0 0 0 / 48%);
+}
+
+.pig-dialog h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.pig-dialog p {
+    margin: 0.75rem 0 0;
+    color: var(--on-surface-variant);
+}
+
+.pig-dialog .pig-dialog-actions {
+    justify-content: flex-end;
+    margin-block: 1.25rem 0;
+}
+
+.pig-dialog .btn-text {
+    color: var(--primary);
+    background-color: transparent;
+}
+
+.pig-dialog .btn-danger {
+    color: var(--on-error-container);
+    background-color: var(--error-container);
+}
+
+.pig-dialog button.btn {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pig-dialog button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

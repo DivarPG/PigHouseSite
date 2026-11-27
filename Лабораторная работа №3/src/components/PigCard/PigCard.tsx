@@ -1,35 +1,22 @@
 import type { PigDto } from "../../api/pig/pig.dto";
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
+import { Link } from "react-router";
+import { formatAge } from "../../utils/formatAge.ts";
 
 interface PigCardProps {
   pig: PigDto;
-}
-
-const monthFormat = new Intl.NumberFormat("ru", {
-  style: "unit",
-  unit: "month",
-  unitDisplay: "long",
-});
-
-const yearFormat = new Intl.NumberFormat("ru", {
-  style: "unit",
-  unit: "year",
-  unitDisplay: "long",
-});
-
-function formatAge(months: number) {
-  if (months >= 12 && months % 12 === 0) {
-    return yearFormat.format(months / 12);
-  }
-  return monthFormat.format(months);
+  actions?: ReactNode;
+  isDetails?: boolean;
 }
 
 export const PigCard: FC<PigCardProps> = (props: PigCardProps) => {
   return (
-    <article className="card">
-      <h2>
-        {props.pig.name}
-      </h2>
+    <article className={props.isDetails ? "card pig-panel" : "card"}>
+      {!props.isDetails && (
+        <h2>
+          <Link to={`/pigs/${props.pig.id}`}>{props.pig.name}</Link>
+        </h2>
+      )}
       <dl className="facts">
         <dt>Возраст</dt>
         <dd>{formatAge(props.pig.ageMonths)}</dd>
@@ -39,8 +26,20 @@ export const PigCard: FC<PigCardProps> = (props: PigCardProps) => {
 
         <dt>Окрас</dt>
         <dd>{props.pig.appearance.color}</dd>
+
+        {props.isDetails && (
+          <>
+            <dt>Особая примета</dt>
+            <dd>{props.pig.appearance.distinctiveMark || "Не указана"}</dd>
+          </>
+        )}
       </dl>
       <p>{props.pig.description}</p>
+      {props.actions && (
+        <div className="catalog-actions pig-detail-actions">
+          {props.actions}
+        </div>
+      )}
     </article>
   );
 };
