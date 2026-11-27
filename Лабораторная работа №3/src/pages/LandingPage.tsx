@@ -4,6 +4,7 @@ import { Header } from "../components/Header/Header.tsx";
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { Hero } from "../components/Hero/Hero.tsx";
+import { Footer } from "../components/Footer/Footer.tsx";
 
 export const LandingPage = () => {
   const faqRef = useRef<HTMLElement>(null);
@@ -36,6 +37,8 @@ export const LandingPage = () => {
           <Accordion />
         </section>
       </main>
+
+      <Footer />
     </>
   );
 };
