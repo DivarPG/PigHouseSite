@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Header } from "../components/Header/Header.tsx";
 import { Footer } from "../components/Footer/Footer.tsx";
 import { PigCard } from "../components/PigCard/PigCard.tsx";
+import { EditButton } from "../components/Buttons/EditButton.tsx";
 import { DeleteButton } from "../components/Buttons/DeleteButton.tsx";
 import { DeletePigDialog } from "../components/DeletePigDialog/DeletePigDialog.tsx";
 import "../index.css";
@@ -56,6 +57,7 @@ export const PigPage = () => {
                 isDetails
                 actions={
                   <>
+                    <EditButton id={pig.id} />
                     <DeleteButton
                       onClick={() => {
                         setDeleteError("");

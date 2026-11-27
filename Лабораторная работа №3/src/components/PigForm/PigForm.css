@@ -1,0 +1,97 @@
+.pig-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.pig-form fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pig-form legend {
+    padding: 0;
+    margin-block-end: 0.65rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.pig-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.pig-form .pig-field-wide {
+    grid-column: 1 / -1;
+}
+
+.pig-form label {
+    display: grid;
+    gap: 0.35rem;
+    min-inline-size: 0;
+    color: var(--on-surface-variant);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pig-form input,
+.pig-form textarea {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--target);
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--outline);
+    border-radius: 0.25rem;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.pig-form textarea {
+    resize: vertical;
+}
+
+.pig-form input:focus-visible,
+.pig-form textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.pig-form .pig-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-block: 1rem 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--outline-variant);
+}
+
+.pig-form-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target);
+    padding-inline: 0.75rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pig-form-actions button.btn {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+    .pig-form-fields {
+        grid-template-columns: 1fr;
+    }
+}
