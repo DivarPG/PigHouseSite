@@ -1,0 +1,33 @@
+.pig-card {
+    max-width: 32rem;
+    padding: 1.25rem;
+    border: 1px solid #e5c9d1;
+    border-radius: 1rem;
+    background: #fff2f6;
+    color: #35252c;
+    text-align: left;
+}
+
+.pig-card h2 {
+    margin-top: 0;
+}
+
+.pig-card p {
+    margin-bottom: 0;
+}
+
+.pig-card .facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.75rem;
+}
+
+.pig-card .facts dt {
+    color: inherit;
+}
+
+.pig-card .facts dd {
+    margin: 0;
+    font-weight: 500;
+}
