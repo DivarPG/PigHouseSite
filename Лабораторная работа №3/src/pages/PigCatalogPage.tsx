@@ -32,6 +32,9 @@ export const PigCatalogPage = () => {
                 <Link className="btn" to={paths.pigCreate(place.id)}>
                   Добавить хрюшу
                 </Link>
+                <Link className="btn" to={paths.placeEdit(place.id)}>
+                  Редактировать домик
+                </Link>
               </div>
               {place.pigs.length === 0 ? (
                 <p>В этом домике пока нет хрюш.</p>

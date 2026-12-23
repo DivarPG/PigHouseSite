@@ -1,5 +1,5 @@
 import { api } from "../api.ts";
-import type { CreatePigPlaceDto, PigPlaceDto } from "./pig-place.dto.ts";
+import type { CreatePigPlaceDto, PigPlaceDto, UpdatePigPlaceDto } from "./pig-place.dto.ts";
 
 export const getPlaces = async (): Promise<PigPlaceDto[]> => {
   const response = await api.get<PigPlaceDto[]>("/places");
@@ -21,6 +21,18 @@ export const createPlace = async (
     ...data,
     pigs: [],
   });
+
+  return response.data;
+};
+
+export const updatePlace = async (
+  id: string,
+  data: UpdatePigPlaceDto,
+): Promise<PigPlaceDto> => {
+  const response = await api.patch<PigPlaceDto>(
+    `/places/${encodeURIComponent(id)}`,
+    data,
+  );
 
   return response.data;
 };
