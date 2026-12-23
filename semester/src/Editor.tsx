@@ -46,6 +46,11 @@ export function Editor({
             onSubmit={async (e) => {
               e.preventDefault();
               const values = Object.fromEntries(new FormData(e.currentTarget));
+              if (!remove && !String(values.description).trim()) {
+                setError("Добавьте описание хрюши");
+                return;
+              }
+              setError("");
               setBusy(true);
               try {
                 if (remove && pig) {

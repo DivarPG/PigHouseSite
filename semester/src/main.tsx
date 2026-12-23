@@ -11,6 +11,7 @@ function Catalog() {
   const { user, setUser } = useSession();
   const [items, setItems] = useState<Pig[]>();
   const [error, setError] = useState("");
+  const [logoutError, setLogoutError] = useState(false);
   const [action, setAction] = useState<Action>();
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
@@ -52,7 +53,7 @@ function Catalog() {
                 await api("auth/logout", "POST", {});
                 setUser(null);
               } catch {
-                setError("Не удалось выйти");
+                setLogoutError(true);
               }
             }}
           >
@@ -62,6 +63,11 @@ function Catalog() {
         </nav>
       </header>
       <main className="catalog">
+        {logoutError && (
+          <p role="alert">
+            Не удалось выйти. Проверьте связь и нажмите «Выйти» ещё раз.
+          </p>
+        )}
         <section>
           <h1>{admin ? "Все хрюши" : "Мои хрюши"}</h1>
           <button
@@ -184,11 +190,12 @@ function App() {
         }
       />
       <Route
-        path="*"
+        path="/"
         element={
           user ? <Catalog key={user.id} /> : <Navigate to="/login" replace />
         }
       />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

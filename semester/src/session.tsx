@@ -23,30 +23,78 @@ export async function api<T>(
     method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => {
+    throw Error("Нет связи с сервером. Повторите попытку.");
   });
   if (res.status === 204) return undefined as T;
   if (res.status === 401 && path.startsWith("pigs"))
     window.dispatchEvent(new Event("expired"));
-  const data = await res.json();
+  if (res.status === 401 && path === "auth/me") return null as T;
+  const data = await res.json().catch(() => {
+    throw Error("Сервер вернул неверный ответ");
+  });
   if (!res.ok) throw Error(data.error);
   return data;
 }
 export function Provider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, storeUser] = useState<User | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(
+    "loading",
+  );
+  const [attempt, retry] = useState(0);
   useEffect(() => {
-    const clear = () => setUser(null);
+    let active = true;
+    const refresh = () => retry((n) => n + 1);
+    const clear = () => storeUser(null);
+    const channel = new BroadcastChannel("pig-account");
+    channel.onmessage = refresh;
     window.addEventListener("expired", clear);
-    api<User>("auth/me")
-      .then(setUser)
-      .catch(clear)
-      .finally(() => setLoading(false));
-    return () => window.removeEventListener("expired", clear);
-  }, []);
+    setStatus("loading");
+    api<User | null>("auth/me")
+      .then((profile) => {
+        if (active) {
+          storeUser(profile);
+          setStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (active) setStatus("failed");
+      });
+    return () => {
+      active = false;
+      channel.close();
+      window.removeEventListener("expired", clear);
+    };
+  }, [attempt]);
+  function setUser(profile: User | null) {
+    storeUser(profile);
+    const channel = new BroadcastChannel("pig-account");
+    channel.postMessage("refresh");
+    channel.close();
+  }
+  if (status === "loading")
+    return (
+      <main className="catalog" role="status">
+        Загрузка…
+      </main>
+    );
+  if (status === "failed")
+    return (
+      <main className="catalog">
+        <div className="empty">
+          <p role="alert">Не удалось проверить сеанс. Проверьте соединение.</p>
+          <button
+            style={{ margin: "auto" }}
+            onClick={() => retry((n) => n + 1)}
+          >
+            Повторить
+          </button>
+        </div>
+      </main>
+    );
   return (
-    <Session.Provider value={{ user, setUser }}>
-      {loading ? <p>Загрузка…</p> : children}
-    </Session.Provider>
+    <Session.Provider value={{ user, setUser }}>{children}</Session.Provider>
   );
 }
 export function Brand() {
@@ -139,12 +187,12 @@ export function Login({ register = false }) {
           {busy ? "Подождите…" : register ? "Создать аккаунт" : "Войти"}
           <ArrowRight />
         </button>
-        <center>
+        <div className="account-link">
           {register ? "Уже есть аккаунт? " : "Нет аккаунта? "}
           <Link to={register ? "/login" : "/register"}>
             {register ? "Войти" : "Зарегистрироваться"}
           </Link>
-        </center>
+        </div>
       </form>
     </main>
   );
