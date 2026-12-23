@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
-import { execFileSync } from "node:child_process";
+import { once } from "node:events";
+import { execFileSync, fork } from "node:child_process";
 
 process.env.DATABASE_URL = "file:./api-test.db";
 await import("../server/prepare.js");
@@ -49,6 +50,19 @@ test("Права владельца, другого пользователя и 
     .post(pigs)
     .send({ ...data, ageMonths: -1 })
     .expect(400);
+  for (const invalid of [
+    { name: " " },
+    { description: " " },
+    { ageMonths: 1.5 },
+    { weightKg: 0 },
+    { color: "x".repeat(61) },
+    { userId: user.body.id },
+  ]) {
+    await a
+      .post(pigs)
+      .send({ ...data, ...invalid })
+      .expect(400);
+  }
   const { body } = await a.post(pigs).send(data).expect(201);
   const path = pigs + "/" + body.id;
   await a.get(path).expect(200);
@@ -82,3 +96,50 @@ test("Права владельца, другого пользователя и 
   await request(app).get(pigs).set("Cookie", originalCookie).expect(401);
   await a.get(pigs).expect(200);
 });
+
+test(
+  "Карточка остаётся в SQLite при полной смене процесса Express",
+  { timeout: 30000 },
+  async (t) => {
+    const account = {
+      email: crypto.randomUUID() + "@example.org",
+      password: "test-password",
+    };
+    t.after(async () => {
+      await db.user.deleteMany({ where: { email: account.email } });
+      await db.$disconnect();
+    });
+    async function withServer(run) {
+      const child = fork("server/index.js", [], {
+        env: { ...process.env, PORT: "0" },
+      });
+      try {
+        const [port] = await once(child, "message", {
+          signal: AbortSignal.timeout(10000),
+        });
+        return await run(request.agent("http://127.0.0.1:" + port));
+      } finally {
+        if (child.exitCode === null && !child.signalCode) {
+          const exited = once(child, "exit");
+          child.kill();
+          await exited;
+        }
+      }
+    }
+    const saved = await withServer(async (client) => {
+      await client.post("/api/auth/register").send(account).expect(201);
+      const data = {
+        name: "Плюша",
+        color: "Белый",
+        ageMonths: 5,
+        weightKg: 6.5,
+        description: "Любит яблоки",
+      };
+      return (await client.post("/api/pigs").send(data).expect(201)).body;
+    });
+    await withServer(async (client) => {
+      await client.post("/api/auth/login").send(account).expect(200);
+      await client.get("/api/pigs").expect(200, [saved]);
+    });
+  },
+);
