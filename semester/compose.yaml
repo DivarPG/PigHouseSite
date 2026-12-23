@@ -1,0 +1,19 @@
+name: pig-house
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: file:/data/house.db
+      JWT_SECRET: "${JWT_SECRET:-}"
+    volumes:
+      - house:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/pigs').then(r=>process.exit(r.status===401?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  house:
