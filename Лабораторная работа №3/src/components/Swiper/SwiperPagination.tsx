@@ -1,3 +1,4 @@
+import "./SwiperPagination.css";
 import type { FC } from "react";
 
 interface PaginationProps {

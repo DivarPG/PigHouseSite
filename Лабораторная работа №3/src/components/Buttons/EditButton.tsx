@@ -1,3 +1,4 @@
+import "./Buttons.css";
 import { Link } from "react-router";
 
 interface EditButtonProps {

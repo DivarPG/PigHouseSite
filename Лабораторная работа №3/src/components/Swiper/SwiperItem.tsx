@@ -1,3 +1,4 @@
+import "./SwiperItem.css";
 import type { FC } from "react";
 
 interface SwiperItemProps {

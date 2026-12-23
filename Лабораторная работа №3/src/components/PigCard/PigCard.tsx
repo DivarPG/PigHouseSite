@@ -1,3 +1,6 @@
+import "../../styles/cards.css";
+import "../../styles/panels.css";
+import "./PigCard.css";
 import type { PigDto } from "../../api/pig/pig.dto";
 import type { FC, ReactNode } from "react";
 import { Link } from "react-router";
@@ -11,7 +14,7 @@ interface PigCardProps {
 
 export const PigCard: FC<PigCardProps> = (props: PigCardProps) => {
   return (
-    <article className={props.isDetails ? "card pig-panel" : "card"}>
+    <article className={props.isDetails ? "card pig-card pig-panel" : "card pig-card"}>
       {!props.isDetails && (
         <h2>
           <Link to={`/pigs/${props.pig.id}`}>{props.pig.name}</Link>

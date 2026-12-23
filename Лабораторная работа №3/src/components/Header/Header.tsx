@@ -1,3 +1,4 @@
+import "./Header.css";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle.tsx";
 import type { FC } from "react";
 import { Link } from "react-router";

@@ -1,0 +1,11 @@
+.site-footer {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+}
+
+.site-footer p {
+    margin: 0;
+}

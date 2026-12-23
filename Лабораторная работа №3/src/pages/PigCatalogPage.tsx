@@ -1,3 +1,5 @@
+import "../components/Buttons/Buttons.css";
+import "./PigCatalogPage.css";
 import { PigCard } from "../components/PigCard/PigCard";
 import { Header } from "../components/Header/Header.tsx";
 import { usePigs } from "../hooks/usePigs.ts";

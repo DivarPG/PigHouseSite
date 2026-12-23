@@ -1,3 +1,4 @@
+import "./Buttons.css";
 interface DeleteButtonProps {
   onClick: () => void;
   disabled?: boolean;

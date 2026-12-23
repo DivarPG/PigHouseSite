@@ -1,3 +1,5 @@
+import "../Buttons/Buttons.css";
+import "./Hero.css";
 import heroPig from "../../assets/hero-pig.svg";
 export const Hero = () => {
   return (

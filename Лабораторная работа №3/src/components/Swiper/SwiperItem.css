@@ -1,0 +1,29 @@
+.slide-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.slide-text strong {
+    font-size: 1.25em;
+}
+
+.slide-text span {
+    color: var(--on-surface-variant);
+    font-size: 0.85em;
+}
+
+
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(10rem, 40vw, 14rem);
+    padding: 1rem 4rem 2.5rem;
+    background-color: var(--surface-container-low);
+    color: var(--on-surface);
+    font-size: clamp(1.125rem, 1rem + 1.5vw, 1.5rem);
+    text-align: center;
+}

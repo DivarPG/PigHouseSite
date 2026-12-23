@@ -1,3 +1,4 @@
+import "./AccordionItem.css";
 import type { FC } from "react";
 
 interface AccordionItemProps {

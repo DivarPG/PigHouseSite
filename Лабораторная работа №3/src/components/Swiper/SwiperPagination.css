@@ -1,0 +1,31 @@
+.carousel-pagination {
+    position: absolute;
+    bottom: 0.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+}
+
+.pagination-dot {
+    box-sizing: content-box;
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background-color: var(--outline);
+    background-clip: content-box;
+    cursor: pointer;
+    transition: var(--color-transition), width var(--motion);
+}
+
+.pagination-dot.active {
+    width: 1rem;
+    background-color: var(--primary);
+}
+
+@media (forced-colors: active) {
+    .pagination-dot { background-color: GrayText; }
+    .pagination-dot.active { background-color: Highlight; }
+}

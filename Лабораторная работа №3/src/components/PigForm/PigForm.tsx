@@ -1,3 +1,6 @@
+import "../Buttons/Buttons.css";
+import "../../styles/forms.css";
+import "../../styles/panels.css";
 import { Link } from "react-router";
 import type { SubmitEvent } from "react";
 import type { CreatePigDto } from "../../api/pig/pig.dto.ts";

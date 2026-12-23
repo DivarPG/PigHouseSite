@@ -1,0 +1,40 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target);
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+button.btn {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn-icon {
+    width: var(--target);
+    height: var(--target);
+    padding: 0;
+}
+
+.btn-danger {
+    background-color: var(--error-container);
+    color: var(--on-error-container);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        box-shadow: inset 0 0 0 999px rgb(0 0 0 / 0.08);
+    }
+}
