@@ -71,6 +71,7 @@ test("Права владельца, другого пользователя и 
   assert.equal((await a.get(path)).body.name, "Хрюша");
   await b.delete(path).expect(204);
   await a.get(pigs).expect(200, []);
+  const originalCookie = user.headers["set-cookie"][0].split(";")[0];
   await a.post("/api/auth/logout").send({}).expect(204);
   await a.get(pigs).expect(401);
   await a
@@ -78,4 +79,6 @@ test("Права владельца, другого пользователя и 
     .send({ ...account, password: "wrong-password" })
     .expect(401);
   await a.post("/api/auth/login").send(account).expect(200);
+  await request(app).get(pigs).set("Cookie", originalCookie).expect(401);
+  await a.get(pigs).expect(200);
 });

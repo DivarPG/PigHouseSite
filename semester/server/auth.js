@@ -19,16 +19,39 @@ const credentials = z.strictObject({
     .refine((value) => Buffer.byteLength(value) <= 72),
 });
 
-function signIn(res, user, status = 200) {
-  const token = jwt.sign({ sub: user.id }, secret, { expiresIn: "8h" });
+async function signIn(res, user, status = 200) {
+  await db.session.deleteMany({ where: { expiresAt: { lte: new Date() } } });
+  const expiresAt = new Date(Date.now() + 28800000);
+  const session = await db.session.create({
+    data: { userId: user.id, expiresAt },
+  });
+  const token = jwt.sign({ sub: user.id, jti: session.id }, secret, {
+    expiresIn: "8h",
+  });
   res
     .cookie("session", token, { ...cookie, maxAge: 28800000 })
     .status(status)
     .json({ id: user.id, email: user.email, role: user.role });
 }
-auth.post("/logout", (_, res) =>
-  res.clearCookie("session", cookie).sendStatus(204),
-);
+function readToken(req) {
+  try {
+    const value = jwt.verify(req.cookies.session, secret, {
+      algorithms: ["HS256"],
+    });
+    if (typeof value.sub === "string" && typeof value.jti === "string")
+      return value;
+  } catch {
+    return null;
+  }
+}
+auth.post("/logout", async (req, res) => {
+  const token = readToken(req);
+  if (token)
+    await db.session.deleteMany({
+      where: { id: token.jti, userId: token.sub },
+    });
+  res.clearCookie("session", cookie).sendStatus(204);
+});
 auth.post(["/register", "/login"], async (req, res) => {
   const parsed = credentials.safeParse(req.body);
   if (!parsed.success)
@@ -47,17 +70,17 @@ auth.post(["/register", "/login"], async (req, res) => {
   const user = await db.user.findUnique({ where: { email } });
   if (!user || !(await bcrypt.compare(password, user.passwordHash)))
     return res.status(401).json({ error: "Неверная почта или пароль" });
-  signIn(res, user);
+  return signIn(res, user);
 });
 export async function protect(req, res, next) {
-  let id;
-  try {
-    id = jwt.verify(req.cookies.session, secret, { algorithms: ["HS256"] }).sub;
-  } catch {
-    return res.status(401).json({ error: "Войдите в аккаунт" });
-  }
-  req.user = await db.user.findUnique({ where: { id }, select: profile });
-  if (!req.user) return res.status(401).json({ error: "Аккаунт не найден" });
+  const token = readToken(req);
+  if (!token) return res.status(401).json({ error: "Войдите в аккаунт" });
+  const session = await db.session.findUnique({
+    where: { id: token.jti, userId: token.sub, expiresAt: { gt: new Date() } },
+    select: { user: { select: profile } },
+  });
+  if (!session) return res.status(401).json({ error: "Сеанс завершён" });
+  req.user = session.user;
   next();
 }
 auth.get("/me", protect, (req, res) => res.json(req.user));

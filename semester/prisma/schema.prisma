@@ -13,11 +13,12 @@ enum Role {
 }
 
 model User {
-  id           String @id @default(cuid())
-  email        String @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   passwordHash String
-  role         Role   @default(USER)
+  role         Role      @default(USER)
   pigs         Pig[]
+  sessions     Session[]
 }
 
 model Pig {
@@ -32,4 +33,13 @@ model Pig {
   owner       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([expiresAt])
 }
