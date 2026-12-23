@@ -5,6 +5,7 @@ import { PigPage } from "../pages/PigPage.tsx";
 import { PigEditPage } from "../pages/PigEditPage.tsx";
 import { PigCreatePage } from "../pages/PigCreatePage.tsx";
 import { PlacesCatalogPage } from "../pages/PlacesCatalogPage.tsx";
+import { PlaceCreatePage } from "../pages/PlaceCreatePage.tsx";
 import { Link } from "react-router";
 import { routes } from "../utils/Routes";
 
@@ -13,6 +14,7 @@ export const useRoutes = () => {
     <Routes>
       <Route path={routes.landingPage} element={<LandingPage />} />
       <Route path={routes.placesCatalogPage} element={<PlacesCatalogPage />} />
+      <Route path={routes.placeCreatePage} element={<PlaceCreatePage />} />
       <Route path={routes.pigsCatalogPage} element={<PigCatalogPage />} />
       <Route path={routes.pigPage} element={<PigPage />} />
       <Route path={routes.pigEditPage} element={<PigEditPage />} />

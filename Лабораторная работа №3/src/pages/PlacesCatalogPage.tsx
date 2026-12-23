@@ -1,9 +1,11 @@
 import "../components/Buttons/Buttons.css";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { getPlaces } from "../api/pig-place/pig-place.requests.ts";
 import type { PigPlaceDto } from "../api/pig-place/pig-place.dto.ts";
 import { Header } from "../components/Header/Header.tsx";
 import { Footer } from "../components/Footer/Footer.tsx";
+import { routes } from "../utils/Routes.ts";
 import { PigPlace } from "../components/PigPlace/PigPlace.tsx";
 
 export const PlacesCatalogPage = () => {
@@ -48,6 +50,11 @@ export const PlacesCatalogPage = () => {
       <main className="container">
         <section className="section">
           <h1>Домики хрюш</h1>
+          <div className="catalog-actions">
+            <Link className="btn" to={routes.placeCreatePage}>
+              Добавить домик
+            </Link>
+          </div>
 
           {isLoading ? (
             <p>Загрузка…</p>
