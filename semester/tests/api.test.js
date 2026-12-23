@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import request from "supertest";
+import { execFileSync } from "node:child_process";
+
+process.env.DATABASE_URL = "file:./api-test.db";
+await import("../server/prepare.js");
+execFileSync(process.execPath, [
+  "node_modules/prisma/build/index.js",
+  "migrate",
+  "deploy",
+]);
+const { app } = await import("../server/app.js");
+const { db } = await import("../server/auth.js");
+
+test("Права владельца, другого пользователя и администратора", async (t) => {
+  const a = request.agent(app),
+    b = request.agent(app);
+  const account = {
+    email: crypto.randomUUID() + "@example.org",
+    password: "test-password",
+  };
+  const other = { ...account, email: "b" + account.email };
+  const pigs = "/api/pigs";
+  const data = {
+    name: "Плюша",
+    color: "Белый",
+    ageMonths: 4,
+    weightKg: 6.5,
+    description: "Любит яблоки",
+  };
+  t.after(async () => {
+    await db.user.deleteMany({
+      where: { email: { in: [account.email, other.email] } },
+    });
+    await db.$disconnect();
+  });
+  await a.get(pigs).expect(401);
+  await a
+    .post("/api/auth/register")
+    .send({ ...account, role: "ADMIN" })
+    .expect(400);
+  const user = await a.post("/api/auth/register").send(account).expect(201);
+  assert.equal(user.body.role, "USER");
+  assert(!user.body.passwordHash);
+  await b.post("/api/auth/register").send(account).expect(409);
+  await b.post("/api/auth/register").send(other).expect(201);
+  await a
+    .post(pigs)
+    .send({ ...data, ageMonths: -1 })
+    .expect(400);
+  const { body } = await a.post(pigs).send(data).expect(201);
+  const path = pigs + "/" + body.id;
+  await a.get(path).expect(200);
+  await b.get(pigs).expect(200, []);
+  await b.get(path).expect(404);
+  await b.put(path).send(data).expect(404);
+  await b.delete(path).expect(404);
+  await db.user.update({
+    where: { email: other.email },
+    data: { role: "ADMIN" },
+  });
+  await b
+    .put(path)
+    .send({ ...data, userId: "x" })
+    .expect(400);
+  await b
+    .put(path)
+    .send({ ...data, name: "Хрюша" })
+    .expect(200);
+  assert.equal((await a.get(path)).body.name, "Хрюша");
+  await b.delete(path).expect(204);
+  await a.get(pigs).expect(200, []);
+  await a.post("/api/auth/logout").send({}).expect(204);
+  await a.get(pigs).expect(401);
+  await a
+    .post("/api/auth/login")
+    .send({ ...account, password: "wrong-password" })
+    .expect(401);
+  await a.post("/api/auth/login").send(account).expect(200);
+});
