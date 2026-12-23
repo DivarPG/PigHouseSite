@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "prisma generate && tsc && vite build",
-    "start": "prisma migrate deploy && node server/index.js",
-    "format": "prettier --write src server tests"
+    "start": "node server/prepare.js && prisma migrate deploy && node server/index.js",
+    "format": "prettier --write src server tests",
+    "admin": "node server/admin.js"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
