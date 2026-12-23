@@ -3,6 +3,7 @@ import {
   useState,
   useEffect,
   useContext,
+  useRef,
   type ReactNode,
 } from "react";
 import { Link } from "react-router-dom";
@@ -42,12 +43,14 @@ export function Provider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
   );
+  const events = useRef<BroadcastChannel | null>(null);
   const [attempt, retry] = useState(0);
   useEffect(() => {
     let active = true;
     const refresh = () => retry((n) => n + 1);
     const clear = () => storeUser(null);
     const channel = new BroadcastChannel("pig-account");
+    events.current = channel;
     channel.onmessage = refresh;
     window.addEventListener("expired", clear);
     setStatus("loading");
@@ -69,9 +72,7 @@ export function Provider({ children }: { children: ReactNode }) {
   }, [attempt]);
   function setUser(profile: User | null) {
     storeUser(profile);
-    const channel = new BroadcastChannel("pig-account");
-    channel.postMessage("refresh");
-    channel.close();
+    events.current?.postMessage("refresh");
   }
   if (status === "loading")
     return (
