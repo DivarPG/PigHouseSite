@@ -7,30 +7,28 @@ import { PigCard } from "../components/PigCard/PigCard.tsx";
 import { EditButton } from "../components/Buttons/EditButton.tsx";
 import { DeleteButton } from "../components/Buttons/DeleteButton.tsx";
 import { DeletePigDialog } from "../components/DeletePigDialog/DeletePigDialog.tsx";
-import "../index.css";
+import { paths } from "../utils/Routes.ts";
 
 export const PigPage = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const navigate = useNavigate();
-  const { id } = useParams<{ id: string }>();
+  const { placeId, pigId } = useParams<{ placeId: string; pigId: string }>();
   const { pig, isLoading, error, loadPig, removePig } = usePigs();
 
   useEffect(() => {
-    if (id === undefined) return;
-    loadPig(id);
-  }, [id, loadPig]);
+    if (placeId === undefined || pigId === undefined) return;
+    void loadPig(placeId, pigId);
+  }, [placeId, pigId, loadPig]);
 
   const handleDelete = async () => {
-    if (pig === null || isDeleting) return;
-
+    if (pig === null || placeId === undefined || isDeleting) return;
     setIsDeleting(true);
     setDeleteError("");
-
     try {
-      await removePig(pig.id);
-      navigate("/pigs", { replace: true });
+      await removePig(placeId, pig.id);
+      navigate(paths.place(placeId), { replace: true });
     } catch (error) {
       console.error("Ошибка удаления хрюши:", error);
       setDeleteError("Не удалось удалить хрюшу.");
@@ -48,28 +46,29 @@ export const PigPage = () => {
             <p>Загрузка…</p>
           ) : error ? (
             <p role="alert">{error}</p>
-          ) : pig ? (
+          ) : pig && placeId ? (
             <>
               <h1>{pig.name}</h1>
-
               <PigCard
                 pig={pig}
+                placeId={placeId}
                 isDetails
                 actions={
                   <>
-                    <EditButton id={pig.id} />
+                    <EditButton to={paths.pigEdit(placeId, pig.id)} />
                     <DeleteButton
+                      disabled={isDeleting}
                       onClick={() => {
                         setDeleteError("");
                         setIsDeleteDialogOpen(true);
                       }}
-                      disabled={isDeleting}
                     />
                   </>
                 }
               />
               {isDeleteDialogOpen && (
                 <DeletePigDialog
+                  key={`${placeId}/${pig.id}`}
                   pigName={pig.name}
                   isDeleting={isDeleting}
                   error={deleteError}

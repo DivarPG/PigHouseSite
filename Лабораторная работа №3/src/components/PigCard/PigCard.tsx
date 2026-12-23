@@ -2,22 +2,28 @@ import "../../styles/cards.css";
 import "../../styles/panels.css";
 import "./PigCard.css";
 import type { PigDto } from "../../api/pig/pig.dto";
-import type { FC, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { formatAge } from "../../utils/formatAge.ts";
+import { paths } from "../../utils/Routes.ts";
 
-interface PigCardProps {
+export interface PigCardProps {
   pig: PigDto;
+  placeId: string;
   actions?: ReactNode;
   isDetails?: boolean;
 }
 
-export const PigCard: FC<PigCardProps> = (props: PigCardProps) => {
+export const PigCard = (props: PigCardProps) => {
   return (
-    <article className={props.isDetails ? "card pig-card pig-panel" : "card pig-card"}>
+    <article
+      className={props.isDetails ? "card pig-card pig-panel" : "card pig-card"}
+    >
       {!props.isDetails && (
         <h2>
-          <Link to={`/pigs/${props.pig.id}`}>{props.pig.name}</Link>
+          <Link to={paths.pig(props.placeId, props.pig.id)}>
+            {props.pig.name}
+          </Link>
         </h2>
       )}
       <dl className="facts">

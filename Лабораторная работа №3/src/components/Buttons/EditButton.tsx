@@ -1,14 +1,14 @@
 import "./Buttons.css";
 import { Link } from "react-router";
 
-interface EditButtonProps {
-  id: string;
+export interface EditButtonProps {
+  to: string;
 }
 
 export const EditButton = (props: EditButtonProps) => {
   return (
     <Link
-      to={`/pigs/${props.id}/edit`}
+      to={props.to}
       className="btn btn-icon"
       aria-label="Редактировать хрюшу"
       title="Редактировать"

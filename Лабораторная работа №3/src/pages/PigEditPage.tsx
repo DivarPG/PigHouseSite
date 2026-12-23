@@ -5,9 +5,10 @@ import { PigForm } from "../components/PigForm/PigForm.tsx";
 import { Header } from "../components/Header/Header.tsx";
 import { Footer } from "../components/Footer/Footer.tsx";
 import type { CreatePigDto } from "../api/pig/pig.dto.ts";
+import { paths } from "../utils/Routes.ts";
 
 export const PigEditPage = () => {
-  const { id } = useParams<{ id: string }>();
+  const { placeId, pigId } = useParams<{ placeId: string; pigId: string }>();
   const { pig, isLoading, error, loadPig, editPig } = usePigs();
 
   const navigate = useNavigate();
@@ -15,14 +16,14 @@ export const PigEditPage = () => {
   const [saveError, setSaveError] = useState("");
 
   const handleSubmit = async (data: CreatePigDto) => {
-    if (pig === null || isSubmitting) return;
+    if (pig === null || placeId === undefined || isSubmitting) return;
 
     setIsSubmitting(true);
     setSaveError("");
 
     try {
-      const updatedPig = await editPig(pig.id, data);
-      navigate(`/pigs/${updatedPig.id}`, { replace: true });
+      const updatedPig = await editPig(placeId, pig.id, data);
+      navigate(paths.pig(placeId, updatedPig.id), { replace: true });
     } catch (error) {
       console.error("Ошибка сохранения хрюши:", error);
       setSaveError("Не удалось сохранить изменения.");
@@ -32,9 +33,9 @@ export const PigEditPage = () => {
   };
 
   useEffect(() => {
-    if (id === undefined) return;
-    loadPig(id);
-  }, [id, loadPig]);
+    if (placeId === undefined || pigId === undefined) return;
+    void loadPig(placeId, pigId);
+  }, [placeId, pigId, loadPig]);
 
   return (
     <>
@@ -48,11 +49,11 @@ export const PigEditPage = () => {
             <p>Загрузка…</p>
           ) : error ? (
             <p role="alert">{error}</p>
-          ) : pig ? (
+          ) : pig && placeId ? (
             <PigForm
-              key={pig.id}
+              key={`${placeId}/${pig.id}`}
               initialValues={pig}
-              cancelUrl={`/pigs/${pig.id}`}
+              cancelUrl={paths.pig(placeId, pig.id)}
               onSubmit={handleSubmit}
               isSubmitting={isSubmitting}
               error={saveError}

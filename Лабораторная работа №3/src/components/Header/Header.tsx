@@ -11,11 +11,11 @@ export const Header: FC<HeaderProps> = (props: HeaderProps) => {
   return (
     <>
       <header className="site-header">
-        <a className="logo" href="/">
+        <Link className="logo" to={routes.landingPage}>
           Хрюшин дом
-        </a>
+        </Link>
         <nav className="site-nav" aria-label="Основная навигация">
-          <a href="/pigs">Хрюши</a>
+          <Link to={routes.placesCatalogPage}>Хрюши</Link>
           {props.onQuestionsClick ? (
             <button type="button" onClick={props.onQuestionsClick}>
               Вопросы

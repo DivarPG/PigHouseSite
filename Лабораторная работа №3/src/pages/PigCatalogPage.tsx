@@ -1,45 +1,53 @@
 import "../components/Buttons/Buttons.css";
 import "./PigCatalogPage.css";
-import { PigCard } from "../components/PigCard/PigCard";
-import { Header } from "../components/Header/Header.tsx";
-import { usePigs } from "../hooks/usePigs.ts";
 import { useEffect } from "react";
+import { Link, useParams } from "react-router";
+import { PigCard } from "../components/PigCard/PigCard.tsx";
+import { Header } from "../components/Header/Header.tsx";
 import { Footer } from "../components/Footer/Footer.tsx";
-import { routes } from "../utils/Routes.ts";
-import { Link } from "react-router";
+import { usePlaces } from "../hooks/usePlaces.ts";
+import { paths } from "../utils/Routes.ts";
 
 export const PigCatalogPage = () => {
-  const { pigs, isLoading, error, loadPigs } = usePigs();
-
+  const { placeId } = useParams<{ placeId: string }>();
+  const { place, isLoading, error, loadPlace } = usePlaces();
   useEffect(() => {
-    loadPigs();
-  }, [loadPigs]);
+    if (placeId !== undefined) void loadPlace(placeId);
+  }, [placeId, loadPlace]);
 
   return (
     <>
       <Header />
       <main className="container">
-        <section className="section" aria-labelledby="pigs-title">
-          <h1 id="pigs-title">Наши хрюши</h1>
-          <div className="catalog-actions">
-            <Link className="btn" to={routes.pigCreatePage}>
-              Добавить хрюшу
-            </Link>
-          </div>
+        <section className="section">
           {isLoading ? (
             <p>Загрузка…</p>
           ) : error ? (
             <p role="alert">{error}</p>
+          ) : place ? (
+            <>
+              <h1>{place.name}</h1>
+              <p className="pig-description">{place.description}</p>
+              <div className="catalog-actions">
+                <Link className="btn" to={paths.pigCreate(place.id)}>
+                  Добавить хрюшу
+                </Link>
+              </div>
+              {place.pigs.length === 0 ? (
+                <p>В этом домике пока нет хрюш.</p>
+              ) : (
+                <div className="grid">
+                  {place.pigs.map((pig) => (
+                    <PigCard key={pig.id} pig={pig} placeId={place.id} />
+                  ))}
+                </div>
+              )}
+            </>
           ) : (
-            <div className="grid">
-              {pigs.map((pig) => (
-                <PigCard key={pig.id} pig={pig} />
-              ))}
-            </div>
+            <p>Домик не найден.</p>
           )}
         </section>
       </main>
-
       <Footer />
     </>
   );

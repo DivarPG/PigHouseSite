@@ -1,9 +1,12 @@
 export const routes = {
   landingPage: "/",
-  pigsCatalogPage: "/pigs",
-  pigPage: "/pigs/:id",
-  pigCreatePage: "/pigs/new",
-  pigEditPage: "/pigs/:id/edit",
+  placesCatalogPage: "/places",
+  placeCreatePage: "/places/new",
+  placeEditPage: "/places/:placeId/edit",
+  pigsCatalogPage: "/places/:placeId",
+  pigPage: "/places/:placeId/pigs/:pigId",
+  pigCreatePage: "/places/:placeId/pigs/new",
+  pigEditPage: "/places/:placeId/pigs/:pigId/edit",
 };
 
 export const paths = {
