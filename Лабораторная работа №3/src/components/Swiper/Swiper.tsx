@@ -27,16 +27,18 @@ export const Swiper = () => {
         <SwiperItem title={activeFact.title} text={activeFact.text} />
         <button
           className="carousel-btn prev material-symbols-outlined"
+          type="button"
           aria-label="Предыдущий слайд"
-          aria-hidden="true"
-          onClick={() => setActiveIndex((index) => (index - 1) % facts.length)}
+          onClick={() =>
+            setActiveIndex((index) => (index - 1 + facts.length) % facts.length)
+          }
         >
           chevron_left
         </button>
         <button
           className="carousel-btn next material-symbols-outlined"
+          type="button"
           aria-label="Следующий слайд"
-          aria-hidden="true"
           onClick={() => setActiveIndex((index) => (index + 1) % facts.length)}
         >
           chevron_right
