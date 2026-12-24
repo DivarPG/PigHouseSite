@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { ThemeToggle } from "./theme";
-import { Brand, useSession, api } from "./session";
+import { useSession } from "./context/SessionProvider";
+import { logout } from "./api/auth/auth.requests";
 const facts = [
   ["Умницы", "Хрюши быстро учат команды и узнают своё имя."],
   [
@@ -33,7 +34,7 @@ export function Header() {
     <header>
       <nav className="site-header" aria-label="Основная навигация">
         <Link className="logo" to="/">
-          <Brand />
+          <strong>Хрюшин дом</strong>
         </Link>
         <div className="site-nav">
           <Link to="/pigs">Хрюши</Link>
@@ -51,7 +52,7 @@ export function Header() {
             className="sign"
             onClick={async () => {
               try {
-                await api("auth/logout", "POST", {});
+                await logout();
                 setUser(null);
               } catch {
                 setFailed(true);

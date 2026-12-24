@@ -1,7 +1,7 @@
 import type { Place } from "./Places";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useState } from "react";
-import { api } from "./session";
+import { api } from "./api/api";
 export type Pig = {
   id: string;
   name: string;

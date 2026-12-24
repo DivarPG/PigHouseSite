@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useNavigate } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
-import { api, useSession } from "./session";
+import { api } from "./api/api";
+import { useSession } from "./context/SessionProvider";
 export type Place = {
   id: string;
   name: string;

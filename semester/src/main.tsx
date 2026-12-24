@@ -7,7 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ChevronDown, Search, Pencil, Trash2 } from "lucide-react";
-import { Provider, useSession, Login, api } from "./session";
+import { SessionProvider, useSession } from "./context/SessionProvider";
+import { api } from "./api/api";
+import { AuthPage } from "./pages/AuthPage";
 import { Editor, type Action, type Pig } from "./Editor";
 import "./base.css";
 import "./theme.css";
@@ -269,7 +271,11 @@ function App() {
         <Route
           path="/login"
           element={
-            user ? <Navigate to={destination} replace /> : <Login key="login" />
+            user ? (
+              <Navigate to={destination} replace />
+            ) : (
+              <AuthPage key="login" />
+            )
           }
         />
         <Route
@@ -278,7 +284,7 @@ function App() {
             user ? (
               <Navigate to={destination} replace />
             ) : (
-              <Login key="register" register />
+              <AuthPage key="register" register />
             )
           }
         />
@@ -316,8 +322,8 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <Provider>
+    <SessionProvider>
       <App />
-    </Provider>
+    </SessionProvider>
   </BrowserRouter>,
 );
