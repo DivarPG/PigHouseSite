@@ -1,3 +1,4 @@
+import "./Swiper.css";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 const facts = [

@@ -1,3 +1,4 @@
+import "./Header.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { LogOut } from "lucide-react";

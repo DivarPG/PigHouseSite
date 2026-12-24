@@ -1,3 +1,4 @@
+import "./Hero.css";
 import { Link } from "react-router-dom";
 import { PigArt } from "../PigArt/PigArt";
 export function Hero() {

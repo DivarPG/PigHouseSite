@@ -18,7 +18,7 @@ export function PigCatalogPage() {
   const editing = useMatch(routes.pigEdit);
   const { data, error, retry, update } = usePigs();
   const filters = usePigFilters();
-  const [dialog, setAction] = useState<Action>();
+  const [dialog, setDialog] = useState<Action>();
   const base = placeId ? paths.place(placeId) : routes.pigs;
   if (error)
     return (
@@ -52,7 +52,7 @@ export function PigCatalogPage() {
   if (creating) action = { mode: "add" };
   if (editing && selected) action = { mode: "edit", pig: selected };
   function close() {
-    setAction(undefined);
+    setDialog(undefined);
     if (creating || editing) navigate(base, { replace: true });
   }
   function save(pig: Pig, remove: boolean) {
@@ -81,8 +81,7 @@ export function PigCatalogPage() {
         <button
           hidden={!!pigId}
           className="btn"
-
-          onClick={() => setAction({ mode: "add" })}
+          onClick={() => setDialog({ mode: "add" })}
         >
           Добавить хрюшу
         </button>
@@ -109,13 +108,13 @@ export function PigCatalogPage() {
         </div>
       )}
       <div className="grid">
-        {list.map((p) => (
+        {list.map((pig) => (
           <PigCard
-            key={p.id}
-            pig={p}
+            key={pig.id}
+            pig={pig}
             details={!!pigId}
-            onEdit={() => setAction({ mode: "edit", pig: p })}
-            onDelete={() => setAction({ mode: "delete", pig: p })}
+            onEdit={() => setDialog({ mode: "edit", pig })}
+            onDelete={() => setDialog({ mode: "delete", pig })}
           />
         ))}
       </div>

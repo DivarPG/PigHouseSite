@@ -1,0 +1,60 @@
+.page-container {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.container {
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-m);
+  background-color: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.section {
+  margin-block: clamp(2.5rem, 7vw, 4rem);
+}
+
+.section > h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 1.35rem + 2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.section > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.pig-page {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block: 1rem;
+}

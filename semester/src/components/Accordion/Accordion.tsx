@@ -1,3 +1,4 @@
+import "./Accordion.css";
 import { ChevronDown } from "lucide-react";
 const questions = [
   [

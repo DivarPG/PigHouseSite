@@ -1,0 +1,117 @@
+.carousel {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 1rem auto;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background-color: var(--surface-container-low);
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transition:
+    var(--color-transition),
+    transform var(--motion);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.carousel-btn.prev {
+  left: 0.5rem;
+}
+
+.carousel-btn.next {
+  right: 0.5rem;
+}
+
+@media (hover: hover) {
+  .carousel-btn:hover {
+    background-color: var(--surface-container-highest);
+  }
+}
+
+.slide-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.slide-text strong {
+  font-size: 1.25em;
+}
+
+.slide-text span {
+  color: var(--on-surface-variant);
+  font-size: 0.85em;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(10rem, 40vw, 14rem);
+  padding: 1rem 4rem 2.5rem;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: clamp(1.125rem, 1rem + 1.5vw, 1.5rem);
+  text-align: center;
+}
+
+.carousel-pagination {
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+}
+
+.pagination-dot {
+  box-sizing: content-box;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: var(--outline);
+  background-clip: content-box;
+  cursor: pointer;
+  transition:
+    var(--color-transition),
+    width var(--motion);
+}
+
+.pagination-dot.active {
+  width: 1rem;
+  background-color: var(--primary);
+}
+
+@media (forced-colors: active) {
+  .pagination-dot {
+    background-color: GrayText;
+  }
+  .pagination-dot.active {
+    background-color: Highlight;
+  }
+}

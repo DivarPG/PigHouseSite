@@ -1,3 +1,4 @@
+import "./ThemeToggle.css";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 export function ThemeToggle() {
