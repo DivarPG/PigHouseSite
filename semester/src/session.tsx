@@ -115,7 +115,9 @@ export function Login({ register = false }) {
   return (
     <main className="entry">
       <aside>
-        <Brand />
+        <Link className="logo" to="/about">
+          <Brand />
+        </Link>
         <ThemeToggle />
         <div className="sun" />
         <div className="cloud" />

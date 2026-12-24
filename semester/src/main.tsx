@@ -1,19 +1,21 @@
-import { ThemeToggle } from "./theme";
+import { Header, Home } from "./Home";
+import { Places } from "./Places";
+import { Link, useLocation } from "react-router-dom";
 import "./theme.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Plus, Search, LogOut, Pencil, Trash2 } from "lucide-react";
-import { Brand, Provider, useSession, Login, api } from "./session";
+import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Provider, useSession, Login, api } from "./session";
 import { Editor, type Action, type Pig } from "./Editor";
 import "./base.css";
 import "./catalog.css";
 
 function Catalog() {
-  const { user, setUser } = useSession();
+  const { user } = useSession();
   const [items, setItems] = useState<Pig[]>();
   const [error, setError] = useState("");
-  const [logoutError, setLogoutError] = useState(false);
+
   const [action, setAction] = useState<Action>();
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
@@ -43,34 +45,7 @@ function Catalog() {
   const admin = user?.role === "ADMIN";
   return (
     <>
-      <header>
-        <nav>
-          <Brand />
-          <ThemeToggle />
-          <span>
-            {user?.email} {admin && "· ADMIN"}
-          </span>
-          <button
-            onClick={async () => {
-              try {
-                await api("auth/logout", "POST", {});
-                setUser(null);
-              } catch {
-                setLogoutError(true);
-              }
-            }}
-          >
-            <LogOut />
-            Выйти
-          </button>
-        </nav>
-      </header>
       <main className="catalog">
-        {logoutError && (
-          <p role="alert">
-            Не удалось выйти. Проверьте связь и нажмите «Выйти» ещё раз.
-          </p>
-        )}
         <section>
           <h1>{admin ? "Все хрюши" : "Мои хрюши"}</h1>
           <button
@@ -181,25 +156,44 @@ function Catalog() {
 function App() {
   const { user } = useSession();
   return (
-    <Routes>
-      <Route
-        path="/login"
-        element={user ? <Navigate to="/" replace /> : <Login key="login" />}
-      />
-      <Route
-        path="/register"
-        element={
-          user ? <Navigate to="/" replace /> : <Login key="register" register />
-        }
-      />
-      <Route
-        path="/"
-        element={
-          user ? <Catalog key={user.id} /> : <Navigate to="/login" replace />
-        }
-      />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      {!["/login", "/register"].includes(useLocation().pathname) && <Header />}
+      <Routes>
+        <Route path="/about" element={<Home />} />
+        {["/places", "/places/new", "/places/:placeId/edit"].map((path) => (
+          <Route
+            key={path}
+            path={path}
+            element={user ? <Places /> : <Navigate to="/login" replace />}
+          />
+        ))}
+        <Route
+          path="/login"
+          element={user ? <Navigate to="/" replace /> : <Login key="login" />}
+        />
+        <Route
+          path="/register"
+          element={
+            user ? (
+              <Navigate to="/" replace />
+            ) : (
+              <Login key="register" register />
+            )
+          }
+        />
+        <Route
+          path="/"
+          element={
+            user ? <Catalog key={user.id} /> : <Navigate to="/login" replace />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <footer className="site-footer">
+        <Link to="/about">© 2026 Хрюшин дом</Link>
+        <Link to="/about#faq">Вопросы</Link>
+      </footer>
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(
