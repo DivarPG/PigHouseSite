@@ -17,6 +17,8 @@ const pigs = express.Router();
 app.use("/api/pigs", protect, pigs);
 const text = (max) => z.string().trim().min(1).max(max);
 const schema = z.strictObject({
+  distinctiveMark: z.string().trim().max(120).optional(),
+  placeId: z.string().min(1).nullable().optional(),
   name: text(60),
   color: text(60),
   description: text(500),
@@ -25,7 +27,57 @@ const schema = z.strictObject({
 });
 const scope = (user) => (user.role === "ADMIN" ? {} : { userId: user.id });
 const target = (req) => ({ id: req.params.id, ...scope(req.user) });
-const include = { owner: { select: { email: true } } };
+const places = express.Router();
+app.use("/api/places", protect, places);
+const placeSchema = z.strictObject({ name: text(60), description: text(500) });
+const placeInfo = {
+  _count: { select: { pigs: true } },
+  owner: { select: { email: true } },
+};
+places.get("/", async (req, res) =>
+  res.json(
+    await db.place.findMany({
+      where: scope(req.user),
+      include: placeInfo,
+      orderBy: { name: "asc" },
+    }),
+  ),
+);
+places.get("/:id", async (req, res) =>
+  res.json(
+    await db.place.findUniqueOrThrow({
+      where: target(req),
+      include: placeInfo,
+    }),
+  ),
+);
+places.post("/", async (req, res) =>
+  res
+    .status(201)
+    .json(
+      await db.place.create({
+        data: { ...placeSchema.parse(req.body), userId: req.user.id },
+        include: placeInfo,
+      }),
+    ),
+);
+places.put("/:id", async (req, res) =>
+  res.json(
+    await db.place.update({
+      where: target(req),
+      data: placeSchema.parse(req.body),
+      include: placeInfo,
+    }),
+  ),
+);
+places.delete("/:id", async (req, res) => {
+  await db.place.delete({ where: target(req) });
+  res.sendStatus(204);
+});
+const include = {
+  place: { select: { name: true } },
+  owner: { select: { email: true } },
+};
 pigs.get("/", async (req, res) => {
   res.json(
     await db.pig.findMany({
@@ -40,17 +92,29 @@ pigs.get("/:id", async (req, res) =>
 );
 pigs.post("/", async (req, res) => {
   const data = schema.parse(req.body);
+  const userId = data.placeId
+    ? (
+        await db.place.findUniqueOrThrow({
+          where: { id: data.placeId, ...scope(req.user) },
+        })
+      ).userId
+    : req.user.id;
   res
     .status(201)
-    .json(
-      await db.pig.create({ data: { ...data, userId: req.user.id }, include }),
-    );
+    .json(await db.pig.create({ data: { ...data, userId }, include }));
 });
 pigs.put("/:id", async (req, res) => {
+  const data = schema.parse(req.body);
+  if (data.placeId) {
+    const pig = await db.pig.findUniqueOrThrow({ where: target(req) });
+    await db.place.findUniqueOrThrow({
+      where: { id: data.placeId, userId: pig.userId },
+    });
+  }
   res.json(
     await db.pig.update({
       where: target(req),
-      data: schema.parse(req.body),
+      data,
       include,
     }),
   );
@@ -68,7 +132,7 @@ app.use((err, req, res, next) => {
   if (err.code === "P2002")
     return res.status(409).json({ error: "Почта уже зарегистрирована" });
   if (err.code === "P2025")
-    return res.status(404).json({ error: "Карточка не найдена" });
+    return res.status(404).json({ error: "Запись не найдена" });
   if (err instanceof z.ZodError || err.status === 400 || err.status === 413)
     return res.status(400).json({ error: "Проверьте введённые данные" });
   console.error(err);

@@ -70,6 +70,25 @@ test("Права владельца, другого пользователя и 
   await b.get(path).expect(404);
   await b.put(path).send(data).expect(404);
   await b.delete(path).expect(404);
+  const house = { name: "Лужайка", description: "У пруда" };
+  const place = (await a.post("/api/places").send(house).expect(201)).body;
+  const url = "/api/places/" + place.id;
+  await b.get("/api/places").expect(200, []);
+  await b.get(url).expect(404);
+  await b.put(url).send(house).expect(404);
+  await b.delete(url).expect(404);
+  await b
+    .post(pigs)
+    .send({ ...data, placeId: place.id })
+    .expect(404);
+  const child = await a
+    .post(pigs)
+    .send({ ...data, placeId: place.id })
+    .expect(201);
+  assert.equal((await a.get(url)).body._count.pigs, 1);
+  await a.delete(url).expect(204);
+  await a.get(pigs + "/" + child.body.id).expect(404);
+  await a.get(path).expect(200);
   await db.user.update({
     where: { email: other.email },
     data: { role: "ADMIN" },

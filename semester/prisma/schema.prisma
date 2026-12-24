@@ -17,21 +17,37 @@ model User {
   email        String    @unique
   passwordHash String
   role         Role      @default(USER)
+  places       Place[]
   pigs         Pig[]
   sessions     Session[]
 }
 
-model Pig {
-  id          String   @id @default(cuid())
+model Place {
+  id          String @id @default(cuid())
   name        String
-  color       String
-  ageMonths   Int
-  weightKg    Float
   description String
-  createdAt   DateTime @default(now())
   userId      String
-  owner       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  owner       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pigs        Pig[]
 
+  @@index([userId])
+}
+
+model Pig {
+  distinctiveMark String   @default("")
+  placeId         String?
+  place           Place?   @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  id              String   @id @default(cuid())
+  name            String
+  color           String
+  ageMonths       Int
+  weightKg        Float
+  description     String
+  createdAt       DateTime @default(now())
+  userId          String
+  owner           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([placeId])
   @@index([userId])
 }
 
