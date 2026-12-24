@@ -1,7 +1,8 @@
 import { PigArt } from "./components/PigArt/PigArt";
 import { Header } from "./components/Header/Header";
 import { LandingPage } from "./pages/LandingPage";
-import { Places, type Place } from "./Places";
+import { PlacesCatalogPage } from "./pages/PlacesCatalogPage";
+import type { Place } from "./api/pig-place/pig-place.dto";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 
 import { useEffect, useRef, useState } from "react";
@@ -258,7 +259,7 @@ function App() {
             path={path}
             element={
               user ? (
-                <Places />
+                <PlacesCatalogPage />
               ) : (
                 <Navigate
                   to="/login"

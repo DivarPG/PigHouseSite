@@ -1,4 +1,4 @@
-import type { Place } from "./Places";
+import type { Place } from "./api/pig-place/pig-place.dto";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useState } from "react";
 import { api } from "./api/api";
