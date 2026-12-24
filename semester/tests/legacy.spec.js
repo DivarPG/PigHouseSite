@@ -58,3 +58,35 @@ test("Домик, особая примета и удаление с подтв�
   await click("Хрюши");
   await expect(page.getByText("Здесь пока нет хрюш")).toBeVisible();
 });
+
+test("Главная доступна гостю, вход возвращает к домикам", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Всё о хрюшах" }),
+  ).toBeVisible();
+  const face = page.locator(".intro .pig-art ellipse").first();
+  await expect(face).toHaveCSS("fill", "rgb(255, 218, 217)");
+  await page.getByLabel("Переключить тему").click();
+  await expect(face).toHaveCSS("fill", "rgb(115, 51, 54)");
+  await page.screenshot({ path: info.outputPath("home.png") });
+  await page.getByRole("link", { name: "Домики" }).click();
+  await expect(page).toHaveURL(/login$/);
+  await page.getByText("Зарегистрироваться").click();
+  await expect(
+    page.getByRole("heading", { name: "Регистрация" }),
+  ).toBeVisible();
+  await page
+    .getByLabel("Электронная почта")
+    .fill(crypto.randomUUID() + "@example.org");
+  await page.getByLabel("Пароль", { exact: true }).fill("test-password");
+  await page.getByText("Создать аккаунт").click();
+  await expect(page).toHaveURL(/places$/);
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Всё о хрюшах" }),
+  ).toBeVisible();
+  await page.getByText("Смотреть хрюш").click();
+  await expect(page).toHaveURL(/pigs$/);
+});
