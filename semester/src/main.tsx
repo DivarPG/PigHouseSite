@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./theme";
+import "./theme.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
@@ -44,6 +46,7 @@ function Catalog() {
       <header>
         <nav>
           <Brand />
+          <ThemeToggle />
           <span>
             {user?.email} {admin && "· ADMIN"}
           </span>

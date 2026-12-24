@@ -1,3 +1,4 @@
+import { ThemeToggle } from "./theme";
 import {
   createContext,
   useState,
@@ -115,6 +116,7 @@ export function Login({ register = false }) {
     <main className="entry">
       <aside>
         <Brand />
+        <ThemeToggle />
         <div className="sun" />
         <div className="cloud" />
         <div className="hill" />

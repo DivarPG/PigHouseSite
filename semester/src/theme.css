@@ -1,0 +1,79 @@
+.theme {
+  padding: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.entry aside > .theme {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  top: 34px;
+  display: flex;
+}
+@media (max-width: 760px) {
+  .entry aside > .theme {
+    top: 22px;
+    right: 14px;
+  }
+  .entry aside {
+    padding-left: 12px;
+  }
+}
+.dark-mode {
+  color-scheme: dark;
+  background: #211a20;
+}
+.dark-mode body {
+  background: #211a20;
+  color: #fff0ee;
+}
+.dark-mode :is(header, .entry, article, .modal, .empty, details, .carousel) {
+  background: #34282f;
+  border-color: #55454d;
+}
+.dark-mode :is(button, input, textarea, select, .control) {
+  background: #493640;
+  color: #fff0ee;
+  border-color: #846875;
+}
+.dark-mode .control input {
+  background: transparent;
+}
+.dark-mode :is(p, .account-link, small, .control) {
+  color: #dfc7cf;
+}
+.dark-mode input::placeholder {
+  color: #d7bfc6;
+}
+.dark-mode :is(.primary, button.primary) {
+  background: #ffb1be;
+  color: #561b33;
+}
+.dark-mode :is(.stats, a, [role="alert"]) {
+  color: #ffb1be;
+}
+.dark-mode .entry aside {
+  background: linear-gradient(#352c48, #684459);
+}
+.dark-mode .sun {
+  background: #fff3d4;
+  box-shadow: 0 0 29px #fff3d455;
+}
+.dark-mode .cloud {
+  opacity: 0.22;
+}
+.dark-mode .hill {
+  background: #486055;
+}
+.dark-mode .field {
+  background: #33453e;
+}
+.dark-mode article footer {
+  border-color: #55454d;
+}
+.dark-mode .icon:hover {
+  background: #704357;
+}
+.dark-mode .shade {
+  background: #120a10aa;
+}

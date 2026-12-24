@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/pig.svg" />
+    <script>
+      try {
+        document.documentElement.classList.toggle(
+          "dark-mode",
+          localStorage.getItem("isDark") === "true",
+        );
+      } catch {}
+    </script>
     <title>Хрюшин дом</title>
   </head>
   <body style="margin: 0">
