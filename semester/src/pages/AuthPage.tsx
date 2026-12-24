@@ -1,4 +1,4 @@
-import { PigArt } from "../PigArt";
+import { PigArt } from "../components/PigArt/PigArt";
 import { useState } from "react";
 import { useSession } from "../context/SessionProvider";
 import { authenticate } from "../api/auth/auth.requests";

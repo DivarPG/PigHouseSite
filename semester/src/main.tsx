@@ -1,5 +1,6 @@
-import { PigArt } from "./PigArt";
-import { Header, Home } from "./Home";
+import { PigArt } from "./components/PigArt/PigArt";
+import { Header } from "./components/Header/Header";
+import { LandingPage } from "./pages/LandingPage";
 import { Places, type Place } from "./Places";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 
@@ -246,7 +247,7 @@ function App() {
     <>
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<LandingPage />} />
         <Route
           path="/about"
           element={<Navigate replace to={"/" + location.hash} />}
