@@ -7,7 +7,7 @@
 **Маленькие хрюши. Большой путь от лендинга до приложения.**
 
 Учебный проект по основам разработки web-приложений.<br>
-HTML, CSS и JavaScript → SPA с CRUD → React и TypeScript.
+HTML, CSS и JavaScript → SPA с CRUD → React и TypeScript → Express, Prisma и Docker.
 
 <p>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&amp;logo=html5&amp;logoColor=white" alt="HTML5">
@@ -35,6 +35,7 @@ HTML, CSS и JavaScript → SPA с CRUD → React и TypeScript.
 | [**ЛР1 · Лендинг**](<Лабораторная работа №1/README.md>) | Карусель, аккордеон, смена темы, адаптивная вёрстка | HTML · CSS · Web Components | Реализация собрана |
 | [**ЛР2 · Каталог**](<Лабораторная работа №2/README.md>) | Собственная маршрутизация, страницы хрюш, CRUD и постоянное хранение | JavaScript · History API · localStorage | Реализация собрана |
 | [**ЛР3 · React-приложение**](<Лабораторная работа №3/README.md>) | Домики с вложенными хрюшами, маршрутизация и CRUD через JSON Server | React · TypeScript · Vite · Axios | CRUD реализован; нужна ручная приёмка |
+| [**ЛР4 и семестровая работа**](semester/README.md) | Личные каталоги, роли и проверка доступа | React · Express · SQLite · Docker | Пройдены API и E2E-тесты |
 
 В README каждой работы находятся задание, критерии проверки и инструкции запуска.
 
@@ -52,6 +53,15 @@ HTML, CSS и JavaScript → SPA с CRUD → React и TypeScript.
 ## Запуск
 
 Команды выполняются из корня репозитория в PowerShell.
+
+### ЛР4 и семестровая работа
+
+```powershell
+cd semester
+docker compose up --build
+```
+
+[Открыть каталог](http://127.0.0.1:3000) · [Инструкции для запуска и тестирования](semester/README.md)
 
 ### ЛР3 · React + TypeScript
 
@@ -80,9 +90,11 @@ npm run dev
 | `lab1` | Первая лабораторная | Начало проекта |
 | `lab2` | Первая и вторая лабораторные | Последний коммит `lab1` |
 | `lab3` | Завершённые атомарные задачи третьей работы | Последний коммит `lab2` |
-| `main` | Лабораторные и оформление репозитория | Последний коммит `lab3` |
+| `lab4` | Защищённый каталог, API и тесты | `lab3` |
+| `semester` | Docker, Compose и проверка сохранности данных | `lab4` |
+| `main` | Итоговый проект | `semester` |
 
-История линейная: `lab1` → `lab2` → `lab3` → `main`, без merge-коммитов. Новые изменения третьей работы оформляются атомарными коммитами в `lab3` с пометкой `(lab3)`, например `feat(lab3): ...`. После проверок `main` синхронизируется с `lab3` через fast-forward; после синхронизации обе ветки указывают на один коммит.
+История линейная. Ветка `semester` продолжает `lab4`. После проверки `main` синхронизируется с ней через fast-forward.
 
 ---
 
