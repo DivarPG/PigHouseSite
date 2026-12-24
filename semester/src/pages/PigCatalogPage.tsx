@@ -1,184 +1,134 @@
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { Link, useMatch, useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
 import { PigArt } from "../components/PigArt/PigArt";
 import { useSession } from "../context/SessionProvider";
-import { api } from "../api/api";
 import { PigForm, type Action } from "../components/PigForm/PigForm";
 import { PigCard } from "../components/PigCard/PigCard";
+import { PigFilters } from "../components/PigFilters/PigFilters";
+import { usePigs } from "../hooks/usePigs";
+import { usePigFilters } from "../hooks/usePigFilters";
+import { paths, routes } from "../utils/Routes";
 import type { Pig } from "../api/pig/pig.dto";
-import type { Place } from "../api/pig-place/pig-place.dto";
+
 export function PigCatalogPage() {
   const { placeId, pigId } = useParams();
-  const navigate = useNavigate();
-  const path = useLocation().pathname;
-  const base = placeId ? "/places/" + placeId : "/pigs";
-  const [places, setPlaces] = useState<Place[]>([]);
-  const place = places.find((x) => x.id === placeId);
   const { user } = useSession();
-  const [items, setItems] = useState<Pig[]>();
-  const [error, setError] = useState("");
-
-  const [action, setAction] = useState<Action>();
-  const [input, setInput] = useState("");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("latest");
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => {
-    timer.current = window.setTimeout(
-      () => setQuery(input.trim().toLowerCase()),
-      500,
-    );
-    return () => clearTimeout(timer.current);
-  }, [input]);
-  function load() {
-    setError("");
-    Promise.all([api<Pig[]>("pigs"), api<Place[]>("places")])
-      .then(([pigs, houses]) => {
-        setPlaces(houses);
-        setItems(pigs);
-        const selected = pigs.find(
-          (p) => p.id === pigId && p.placeId === placeId,
-        );
-        if (path.endsWith("/new") && houses.some((x) => x.id === placeId))
-          setAction({ mode: "add" });
-        if (path.endsWith("/edit") && selected)
-          setAction({ mode: "edit", pig: selected });
-      })
-      .catch((err) => setError(err.message));
-  }
-  useEffect(load, []);
-  const list = items
-    ?.filter(
-      (p) => (!placeId || p.placeId === placeId) && (!pigId || p.id === pigId),
-    )
-    .filter((p) =>
-      [p.name, p.color, p.description].some((s) =>
-        s.toLowerCase().includes(query),
-      ),
-    );
-  if (sort === "name") list?.sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  if (sort === "age") list?.sort((a, b) => a.ageMonths - b.ageMonths);
-  if (
-    items &&
-    ((placeId && !place) ||
-      (pigId &&
-        !items.some(
-          (x) => x.id === pigId && (!placeId || x.placeId === placeId),
-        )))
-  )
+  const navigate = useNavigate();
+  const creating = useMatch(routes.pigCreate);
+  const editing = useMatch(routes.pigEdit);
+  const { data, error, retry, update } = usePigs();
+  const filters = usePigFilters();
+  const [dialog, setAction] = useState<Action>();
+  const base = placeId ? paths.place(placeId) : routes.pigs;
+  if (error)
     return (
-      <main className="container catalog section">
-        <p role="alert">Запись не найдена</p>
-        <Link to="/pigs">Все хрюши</Link>
+      <main className="container section" role="alert">
+        {error}
+        <button onClick={retry}>Повторить загрузку</button>
       </main>
     );
-  const admin = user?.role === "ADMIN";
-  return (
-    <>
-      <main className="container catalog section">
-        {(placeId || pigId) && (
-          <Link to={pigId ? base : "/places"}>
-            ← {pigId ? "К списку" : "Все домики"}
-          </Link>
-        )}
-        <h1>
-          {pigId
-            ? "Карточка хрюши"
-            : (place?.name ?? (admin ? "Все хрюши" : "Мои хрюши"))}
-        </h1>
-        <div className="catalog-actions">
-          <button
-            hidden={!!pigId}
-            className="btn"
-            disabled={!items}
-            onClick={() => setAction({ mode: "add" })}
-          >
-            Добавить хрюшу
-          </button>
-        </div>
-        {place && !pigId && <p>{place.description}</p>}
-        <div className="row" hidden={!!pigId}>
-          <span className="control">
-            <Search />
-            <input
-              aria-label="Поиск"
-              type="search"
-              placeholder="Кличка, окрас, описание"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-            />
-          </span>
-          <div className="sort-field">
-            <select
-              aria-label="Сортировка"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="latest">Сначала новые</option>
-              <option value="name">По кличке</option>
-              <option value="age">По возрасту</option>
-            </select>
-            <ChevronDown aria-hidden="true" size={20} />
-          </div>
-        </div>
-        {error && (
-          <div role="alert">
-            {error}
-            <button onClick={load}>Повторить загрузку</button>
-          </div>
-        )}
-        {!items && !error && <p>Загрузка…</p>}
-        {list?.length === 0 && (
-          <div className="empty">
-            <PigArt width={130} />
-            <h2>{query ? "Ничего не найдено" : "Здесь пока нет хрюш"}</h2>
-            <p>
-              {query
-                ? "Попробуйте другой запрос."
-                : "Добавьте первую хрюшу в каталог."}
-            </p>
-          </div>
-        )}
-        <div className="grid">
-          {list?.map((p) => (
-            <PigCard
-              key={p.id}
-              pig={p}
-              details={!!pigId}
-              onEdit={() => setAction({ mode: "edit", pig: p })}
-              onDelete={() => setAction({ mode: "delete", pig: p })}
-            />
-          ))}
-        </div>
-        {action && (
-          <PigForm
-            action={action}
-            places={places}
-            placeId={placeId}
-            close={() => {
-              setAction(undefined);
-              if (path.endsWith("/edit") || path.endsWith("/new"))
-                navigate(base, { replace: true });
-            }}
-            update={(p, remove) => {
-              if (pigId && (remove || (placeId && p.placeId !== placeId)))
-                navigate(base);
-              setItems((old) =>
-                remove
-                  ? old?.filter((x) => x.id !== p.id)
-                  : action.mode === "add"
-                    ? [p, ...old!]
-                    : old?.map((x) => (x.id === p.id ? p : x)),
-              );
-              if (!remove) {
-                setInput("");
-                setQuery("");
-              }
-            }}
-          />
-        )}
+  if (!data)
+    return (
+      <main className="container section" role="status">
+        Загрузка…
       </main>
-    </>
+    );
+  const { places, pigs } = data;
+  const place = places.find((item) => item.id === placeId);
+  const residents = placeId
+    ? pigs.filter((pig) => pig.placeId === placeId)
+    : pigs;
+  const selected = residents.find((pig) => pig.id === pigId);
+  if ((placeId && !place) || (pigId && !selected))
+    return (
+      <main className="container section">
+        <p role="alert">Запись не найдена</p>
+        <Link to={routes.pigs}>Все хрюши</Link>
+      </main>
+    );
+  const list = selected ? [selected] : filters.apply(residents);
+  const admin = user?.role === "ADMIN";
+  let action = dialog;
+  if (creating) action = { mode: "add" };
+  if (editing && selected) action = { mode: "edit", pig: selected };
+  function close() {
+    setAction(undefined);
+    if (creating || editing) navigate(base, { replace: true });
+  }
+  function save(pig: Pig, remove: boolean) {
+    update(pig, remove);
+    if (!remove) filters.reset();
+    if (
+      selected &&
+      !editing &&
+      (remove || (placeId && pig.placeId !== placeId))
+    )
+      navigate(base);
+  }
+  return (
+    <main className="container catalog section">
+      {(placeId || pigId) && (
+        <Link to={pigId ? base : "/places"}>
+          ← {pigId ? "К списку" : "Все домики"}
+        </Link>
+      )}
+      <h1>
+        {pigId
+          ? "Карточка хрюши"
+          : (place?.name ?? (admin ? "Все хрюши" : "Мои хрюши"))}
+      </h1>
+      <div className="catalog-actions">
+        <button
+          hidden={!!pigId}
+          className="btn"
+
+          onClick={() => setAction({ mode: "add" })}
+        >
+          Добавить хрюшу
+        </button>
+      </div>
+      {place && !pigId && <p>{place.description}</p>}
+
+      {!pigId && (
+        <PigFilters
+          input={filters.input}
+          setInput={filters.setInput}
+          sort={filters.sort}
+          setSort={filters.setSort}
+        />
+      )}
+      {list.length === 0 && (
+        <div className="empty">
+          <PigArt width={130} />
+          <h2>{filters.query ? "Ничего не найдено" : "Здесь пока нет хрюш"}</h2>
+          <p>
+            {filters.query
+              ? "Попробуйте другой запрос."
+              : "Добавьте первую хрюшу в каталог."}
+          </p>
+        </div>
+      )}
+      <div className="grid">
+        {list.map((p) => (
+          <PigCard
+            key={p.id}
+            pig={p}
+            details={!!pigId}
+            onEdit={() => setAction({ mode: "edit", pig: p })}
+            onDelete={() => setAction({ mode: "delete", pig: p })}
+          />
+        ))}
+      </div>
+
+      {action && (
+        <PigForm
+          action={action}
+          places={places}
+          placeId={placeId}
+          close={close}
+          update={save}
+        />
+      )}
+    </main>
   );
 }
