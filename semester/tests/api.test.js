@@ -14,106 +14,152 @@ execFileSync(process.execPath, [
 const { app } = await import("../server/app.js");
 const { db } = await import("../server/db.js");
 
-test("Права владельца, другого пользователя и администратора", async (t) => {
-  const a = request.agent(app),
-    b = request.agent(app);
+test.after(() => db.$disconnect());
+
+const pigs = "/api/pigs";
+const data = {
+  name: "Плюша",
+  color: "Белый",
+  ageMonths: 4,
+  weightKg: 6.5,
+  description: "Любит яблоки",
+};
+const house = { name: "Лужайка", description: "У пруда" };
+
+async function register(t) {
+  const client = request.agent(app);
   const account = {
     email: crypto.randomUUID() + "@example.org",
     password: "test-password",
   };
-  const other = { ...account, email: "b" + account.email };
-  const pigs = "/api/pigs";
-  const data = {
-    name: "Плюша",
-    color: "Белый",
-    ageMonths: 4,
-    weightKg: 6.5,
-    description: "Любит яблоки",
+  t.after(() => db.user.deleteMany({ where: { email: account.email } }));
+  const response = await client
+    .post("/api/auth/register")
+    .send(account)
+    .expect(201);
+  return {
+    client,
+    account,
+    user: response.body,
+    cookie: response.headers["set-cookie"][0].split(";")[0],
   };
-  t.after(async () => {
-    await db.user.deleteMany({
-      where: { email: { in: [account.email, other.email] } },
-    });
-    await db.$disconnect();
-  });
-  await a.get(pigs).expect(401);
-  await a
+}
+
+test("Регистрация не принимает роль и не раскрывает хеш пароля", async (t) => {
+  const { client, user, account } = await register(t);
+  assert.deepEqual(Object.keys(user).sort(), ["email", "id", "role"]);
+  assert.equal(user.role, "USER");
+  await client
     .post("/api/auth/register")
     .send({ ...account, role: "ADMIN" })
     .expect(400);
-  const user = await a.post("/api/auth/register").send(account).expect(201);
-  assert.equal(user.body.role, "USER");
-  assert(!user.body.passwordHash);
-  await b.post("/api/auth/register").send(account).expect(409);
-  await b.post("/api/auth/register").send(other).expect(201);
-  await a
-    .post(pigs)
-    .send({ ...data, ageMonths: -1 })
-    .expect(400);
-  for (const invalid of [
-    { name: " " },
-    { description: " " },
-    { ageMonths: 1.5 },
-    { weightKg: 0 },
-    { color: "x".repeat(61) },
-    { userId: user.body.id },
-  ]) {
-    await a
-      .post(pigs)
-      .send({ ...data, ...invalid })
-      .expect(400);
-  }
-  const { body } = await a.post(pigs).send(data).expect(201);
-  const path = pigs + "/" + body.id;
-  await a.get(path).expect(200);
-  await b.get(pigs).expect(200, []);
-  await b.get(path).expect(404);
-  await b.put(path).send(data).expect(404);
-  await b.delete(path).expect(404);
-  const house = { name: "Лужайка", description: "У пруда" };
-  const place = (await a.post("/api/places").send(house).expect(201)).body;
-  const url = "/api/places/" + place.id;
-  await b.get("/api/places").expect(200, []);
-  await b.get(url).expect(404);
-  await b.put(url).send(house).expect(404);
-  await b.delete(url).expect(404);
-  await b
-    .post(pigs)
-    .send({ ...data, placeId: place.id })
-    .expect(404);
-  const child = await a
-    .post(pigs)
-    .send({ ...data, placeId: place.id })
-    .expect(201);
-  assert.equal((await a.get(url)).body._count.pigs, 1);
-  await a.delete(url).expect(204);
-  await a.get(pigs + "/" + child.body.id).expect(404);
-  await a.get(path).expect(200);
-  await db.user.update({
-    where: { email: other.email },
-    data: { role: "ADMIN" },
-  });
-  await b
-    .put(path)
-    .send({ ...data, userId: "x" })
-    .expect(400);
-  await b
-    .put(path)
-    .send({ ...data, name: "Хрюша" })
-    .expect(200);
-  assert.equal((await a.get(path)).body.name, "Хрюша");
-  await b.delete(path).expect(204);
-  await a.get(pigs).expect(200, []);
-  const originalCookie = user.headers["set-cookie"][0].split(";")[0];
-  await a.post("/api/auth/logout").send({}).expect(204);
-  await a.get(pigs).expect(401);
-  await a
+  await client
+    .post("/api/auth/register")
+    .send({ ...account, email: account.email.toUpperCase() })
+    .expect(409);
+});
+
+test("Выход завершает только текущий сеанс", async (t) => {
+  const { client, account, cookie } = await register(t);
+  const second = request.agent(app);
+  await second.get(pigs).expect(401);
+  await second
     .post("/api/auth/login")
     .send({ ...account, password: "wrong-password" })
     .expect(401);
-  await a.post("/api/auth/login").send(account).expect(200);
-  await request(app).get(pigs).set("Cookie", originalCookie).expect(401);
-  await a.get(pigs).expect(200);
+  await second.post("/api/auth/login").send(account).expect(200);
+  await client.post("/api/auth/logout").send({}).expect(204);
+  await client.get(pigs).expect(401);
+  await request(app).get(pigs).set("Cookie", cookie).expect(401);
+  await second.get(pigs).expect(200);
+});
+test("Некорректная карточка не попадает в базу", async (t) => {
+  const { client, user } = await register(t);
+  for (const invalid of [
+    { name: " " },
+    { description: " " },
+    { ageMonths: -1 },
+    { ageMonths: 1.5 },
+    { weightKg: 0 },
+    { color: "x".repeat(61) },
+    { userId: user.id },
+    { placeId: " " },
+  ])
+    await client
+      .post(pigs)
+      .send({ ...data, ...invalid })
+      .expect(400);
+  await client.get(pigs).expect(200, []);
+});
+
+test("Другой пользователь не видит и не меняет чужие записи", async (t) => {
+  const { client: owner } = await register(t);
+  const { client: other } = await register(t);
+  const place = (await owner.post("/api/places").send(house).expect(201)).body;
+  const pig = (await owner.post(pigs).send(data).expect(201)).body;
+  for (const [url, id, body] of [
+    [pigs, pig.id, data],
+    ["/api/places", place.id, house],
+  ]) {
+    const path = url + "/" + id;
+    await other.get(url).expect(200, []);
+    await other.get(path).expect(404);
+    await other.put(path).send(body).expect(404);
+    await other.delete(path).expect(404);
+    await owner.get(path).expect(200);
+  }
+  await other
+    .post(pigs)
+    .send({ ...data, placeId: place.id })
+    .expect(404);
+});
+test("При удалении домика удаляются только его обитатели", async (t) => {
+  const { client } = await register(t);
+  const place = (await client.post("/api/places").send(house).expect(201)).body;
+  const url = "/api/places/" + place.id;
+  const free = await client.post(pigs).send(data).expect(201);
+  const child = await client
+    .post(pigs)
+    .send({ ...data, placeId: place.id })
+    .expect(201);
+  assert.equal((await client.get(url)).body._count.pigs, 1);
+  await client.delete(url).expect(204);
+  await client.get(pigs + "/" + child.body.id).expect(404);
+  await client.get(pigs + "/" + free.body.id).expect(200);
+});
+test("ADMIN управляет домиком без передачи карточек между владельцами", async (t) => {
+  const { client: owner, user } = await register(t);
+  const { client: admin, account } = await register(t);
+  const place = (await owner.post("/api/places").send(house).expect(201)).body;
+  const other = (await admin.post("/api/places").send(house).expect(201)).body;
+  await db.user.update({
+    where: { email: account.email },
+    data: { role: "ADMIN" },
+  });
+  const pig = (
+    await admin
+      .post(pigs)
+      .send({ ...data, placeId: place.id })
+      .expect(201)
+  ).body;
+  assert.equal(pig.userId, user.id);
+  const path = pigs + "/" + pig.id;
+  await admin
+    .put(path)
+    .send({ ...data, userId: "x" })
+    .expect(400);
+  await admin
+    .put(path)
+    .send({ ...data, placeId: other.id })
+    .expect(404);
+  assert.equal((await owner.get(path)).body.placeId, place.id);
+  await admin
+    .put(path)
+    .send({ ...data, name: "Хрюша", placeId: place.id })
+    .expect(200);
+  assert.equal((await owner.get(path)).body.name, "Хрюша");
+  await admin.delete(path).expect(204);
+  await owner.get(pigs).expect(200, []);
 });
 
 test(
@@ -126,7 +172,6 @@ test(
     };
     t.after(async () => {
       await db.user.deleteMany({ where: { email: account.email } });
-      await db.$disconnect();
     });
     async function withServer(run) {
       const child = fork("server/index.js", [], {
