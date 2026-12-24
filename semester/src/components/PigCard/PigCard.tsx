@@ -1,3 +1,4 @@
+import { paths } from "../../utils/Routes";
 import { Link } from "react-router-dom";
 import { Pencil, Trash2 } from "lucide-react";
 import type { Pig } from "../../api/pig/pig.dto";
@@ -17,13 +18,7 @@ export function PigCard({ pig, details, onEdit, onDelete }: Props) {
         {details ? (
           pig.name
         ) : (
-          <Link
-            to={
-              (pig.placeId ? "/places/" + pig.placeId : "") + "/pigs/" + pig.id
-            }
-          >
-            {pig.name}
-          </Link>
+          <Link to={paths.pig(pig.id, pig.placeId)}>{pig.name}</Link>
         )}
       </h2>
       <dl className="facts">
