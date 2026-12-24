@@ -15,7 +15,7 @@ function Catalog() {
   const { placeId, pigId } = useParams();
   const navigate = useNavigate();
   const path = useLocation().pathname;
-  const base = placeId ? "/places/" + placeId : "/";
+  const base = placeId ? "/places/" + placeId : "/pigs";
   const [places, setPlaces] = useState<Place[]>([]);
   const place = places.find((x) => x.id === placeId);
   const { user } = useSession();
@@ -73,7 +73,7 @@ function Catalog() {
     return (
       <main className="catalog">
         <p role="alert">Запись не найдена</p>
-        <Link to="/">Все хрюши</Link>
+        <Link to="/pigs">Все хрюши</Link>
       </main>
     );
   const admin = user?.role === "ADMIN";
@@ -231,35 +231,56 @@ function Catalog() {
 }
 function App() {
   const location = useLocation();
+  const from = location.state?.from;
+  const destination =
+    typeof from === "string" && /^\/(places|pigs)(\/|$)/.test(from)
+      ? from
+      : "/pigs";
   const { user } = useSession();
   return (
     <>
       {!["/login", "/register"].includes(location.pathname) && <Header />}
       <Routes>
-        <Route path="/about" element={<Home />} />
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/about"
+          element={<Navigate replace to={"/" + location.hash} />}
+        />
         {["/places", "/places/new", "/places/:placeId/edit"].map((path) => (
           <Route
             key={path}
             path={path}
-            element={user ? <Places /> : <Navigate to="/login" replace />}
+            element={
+              user ? (
+                <Places />
+              ) : (
+                <Navigate
+                  to="/login"
+                  state={{ from: location.pathname }}
+                  replace
+                />
+              )
+            }
           />
         ))}
         <Route
           path="/login"
-          element={user ? <Navigate to="/" replace /> : <Login key="login" />}
+          element={
+            user ? <Navigate to={destination} replace /> : <Login key="login" />
+          }
         />
         <Route
           path="/register"
           element={
             user ? (
-              <Navigate to="/" replace />
+              <Navigate to={destination} replace />
             ) : (
               <Login key="register" register />
             )
           }
         />
         {[
-          "/",
+          "/pigs",
           "/places/:placeId",
           "/places/:placeId/pigs/new",
           "/places/:placeId/pigs/:pigId/edit",
@@ -273,7 +294,11 @@ function App() {
               user ? (
                 <Catalog key={user.id + location.pathname} />
               ) : (
-                <Navigate to="/login" replace />
+                <Navigate
+                  to="/login"
+                  state={{ from: location.pathname }}
+                  replace
+                />
               )
             }
           />
@@ -281,8 +306,8 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer className="site-footer">
-        <Link to="/about">© 2026 Хрюшин дом</Link>
-        <Link to="/about#faq">Вопросы</Link>
+        <Link to="/">© 2026 Хрюшин дом</Link>
+        <Link to="/#faq">Вопросы</Link>
       </footer>
     </>
   );

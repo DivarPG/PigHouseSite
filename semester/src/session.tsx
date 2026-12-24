@@ -7,7 +7,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Mail, LockKeyhole, ArrowRight, Eye, EyeOff } from "lucide-react";
 type User = { id: string; email: string; role: "USER" | "ADMIN" };
 const Session = createContext<{
@@ -108,6 +108,7 @@ export function Brand() {
   );
 }
 export function Login({ register = false }) {
+  const location = useLocation();
   const { setUser } = useSession();
   const [busy, setBusy] = useState(false);
   const [show, setShow] = useState(false);
@@ -115,7 +116,7 @@ export function Login({ register = false }) {
   return (
     <main className="entry">
       <aside>
-        <Link className="logo" to="/about">
+        <Link className="logo" to="/">
           <Brand />
         </Link>
         <ThemeToggle />
@@ -194,7 +195,7 @@ export function Login({ register = false }) {
         </button>
         <div className="account-link">
           {register ? "Уже есть аккаунт? " : "Нет аккаунта? "}
-          <Link to={register ? "/login" : "/register"}>
+          <Link state={location.state} to={register ? "/login" : "/register"}>
             {register ? "Войти" : "Зарегистрироваться"}
           </Link>
         </div>

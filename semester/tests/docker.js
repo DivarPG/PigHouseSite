@@ -12,7 +12,7 @@ const browser = await chromium.launch({ headless: false });
 try {
   compose("up", "--build", "-d", "--wait");
   const page = await browser.newPage({ baseURL });
-  await page.goto("/");
+  await page.goto("/pigs");
   await expect(
     page.getByRole("heading", { name: "Вход в аккаунт" }),
   ).toBeVisible();
@@ -33,7 +33,7 @@ try {
   async function verify() {
     await expect(await api.post("/api/auth/login", { data: account })).toBeOK();
     expect(await (await api.get("/api/pigs")).json()).toEqual([pig]);
-    await page.goto("/");
+    await page.goto("/pigs");
     await expect(page.getByRole("article")).toContainText(data.name);
   }
   compose("restart", "app");

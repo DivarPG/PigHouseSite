@@ -32,7 +32,7 @@ test("Пользователь видит свои записи, админис�
         data: { email: admin, password },
       }),
     ).toBeOK();
-    await page.goto("/");
+    await page.goto("/pigs");
     await expect(page.getByText("Здесь пока нет хрюш")).toBeVisible();
     execFileSync(process.execPath, ["server/admin.js", admin], {
       env: { ...process.env, DATABASE_URL: "file:./e2e.db" },

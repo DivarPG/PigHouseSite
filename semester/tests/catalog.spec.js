@@ -9,7 +9,7 @@ test("От регистрации до удаления карточки", async
     await field("Электронная почта").fill(email);
     await field("Пароль").fill("test-password");
   }
-  await page.goto("/");
+  await page.goto("/pigs");
   await expect(page).toHaveURL(/login$/);
   await page.getByText("Зарегистрироваться").click();
   await expect(

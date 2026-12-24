@@ -18,12 +18,12 @@ async function openCatalog(page) {
       },
     }),
   ).toBeOK();
-  await page.goto("/");
+  await page.goto("/pigs");
   await expect(page.getByRole("article")).toContainText("Яша");
 }
 test("Повторная проверка сеанса после обрыва сети", async ({ page }) => {
   await page.route("**/api/auth/me", (route) => route.abort(), { times: 1 });
-  await page.goto("/");
+  await page.goto("/pigs");
   await expect(page.getByRole("alert")).toContainText(
     "Не удалось проверить сеанс",
   );
@@ -36,7 +36,7 @@ test("После выхода в другой вкладке каталог за
 }) => {
   await openCatalog(page);
   const tab = await context.newPage();
-  await tab.goto("/");
+  await tab.goto("/pigs");
   await tab.getByRole("button", { name: "Выйти" }).click();
   await expect(page).toHaveURL(/login$/);
   await expect(page.getByRole("article")).toHaveCount(0);

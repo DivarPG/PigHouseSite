@@ -31,13 +31,13 @@ export function Header() {
   return (
     <header>
       <nav>
-        <Link className="logo" to="/about">
+        <Link className="logo" to="/">
           <Brand />
         </Link>
         <div className="links">
-          <Link to="/">Хрюши</Link>
+          <Link to="/pigs">Хрюши</Link>
           <Link to="/places">Домики</Link>
-          <Link to="/about#faq">Вопросы</Link>
+          <Link to="/#faq">Вопросы</Link>
         </div>
         <span>
           {user?.email} {user?.role === "ADMIN" && "· ADMIN"}
@@ -86,7 +86,7 @@ export function Home() {
             Мини-пиги умные, чистоплотные и очень любопытные. Знакомьтесь с ними
             поближе.
           </p>
-          <Link className="primary" to="/places">
+          <Link className="primary" to="/pigs">
             Смотреть хрюш
           </Link>
         </div>
