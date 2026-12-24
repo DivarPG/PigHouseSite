@@ -5,13 +5,8 @@ import { z } from "zod";
 import { auth, protect, db } from "./auth.js";
 
 export const app = express();
-app.use(express.json({ limit: "16kb" }), cookieParser());
-app.use("/api", (req, res, next) => {
-  res.set("Cache-Control", "no-store");
-  if (req.method === "POST" && !req.is("application/json"))
-    return res.status(415).json({ error: "Ожидается JSON" });
-  next();
-});
+import { handleError, requireJson } from "./middleware/http.js";
+app.use("/api", requireJson, express.json({ limit: "16kb" }), cookieParser());
 app.use("/api/auth", auth);
 const pigs = express.Router();
 app.use("/api/pigs", protect, pigs);
@@ -52,14 +47,12 @@ places.get("/:id", async (req, res) =>
   ),
 );
 places.post("/", async (req, res) =>
-  res
-    .status(201)
-    .json(
-      await db.place.create({
-        data: { ...placeSchema.parse(req.body), userId: req.user.id },
-        include: placeInfo,
-      }),
-    ),
+  res.status(201).json(
+    await db.place.create({
+      data: { ...placeSchema.parse(req.body), userId: req.user.id },
+      include: placeInfo,
+    }),
+  ),
 );
 places.put("/:id", async (req, res) =>
   res.json(
@@ -128,13 +121,4 @@ app.use("/api", (_, res) =>
 );
 app.use(express.static("dist"));
 app.get("/{*path}", (_, res) => res.sendFile(resolve("dist/index.html")));
-app.use((err, req, res, next) => {
-  if (err.code === "P2002")
-    return res.status(409).json({ error: "Почта уже зарегистрирована" });
-  if (err.code === "P2025")
-    return res.status(404).json({ error: "Запись не найдена" });
-  if (err instanceof z.ZodError || err.status === 400 || err.status === 413)
-    return res.status(400).json({ error: "Проверьте введённые данные" });
-  console.error(err);
-  res.status(500).json({ error: "Ошибка сервера" });
-});
+app.use(handleError);
