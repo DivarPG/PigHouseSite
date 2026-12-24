@@ -159,7 +159,7 @@ textarea:focus-visible {
   isolation: isolate;
   padding: 34px;
 }
-.entry aside > *:not(.brand, .theme) {
+.entry aside > *:not(.logo, .theme) {
   position: absolute;
   z-index: -1;
 }
@@ -221,7 +221,7 @@ textarea:focus-visible {
   .entry aside {
     padding: 22px;
   }
-  .entry aside > *:not(.brand, .theme) {
+  .entry aside > *:not(.logo, .theme) {
     display: none;
   }
   .entry form {

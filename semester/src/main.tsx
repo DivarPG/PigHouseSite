@@ -230,10 +230,11 @@ function Catalog() {
   );
 }
 function App() {
+  const location = useLocation();
   const { user } = useSession();
   return (
     <>
-      {!["/login", "/register"].includes(useLocation().pathname) && <Header />}
+      {!["/login", "/register"].includes(location.pathname) && <Header />}
       <Routes>
         <Route path="/about" element={<Home />} />
         {["/places", "/places/new", "/places/:placeId/edit"].map((path) => (
