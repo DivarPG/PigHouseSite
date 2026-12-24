@@ -176,3 +176,13 @@ test("POST и PUT требуют JSON", async () => {
 test("Некорректный JSON возвращает 400", async () => {
   await request(app).post("/api/auth/login").type("json").send("{").expect(400);
 });
+test("Регистрация с завершающим слешем создаёт пользователя", async (t) => {
+  const email = crypto.randomUUID() + "@example.org";
+  t.after(() => db.user.deleteMany({ where: { email } }));
+  const client = request.agent(app);
+  const result = await client
+    .post("/api/auth/register/")
+    .send({ email, password: "test-password" })
+    .expect(201);
+  await client.get("/api/auth/me").expect(200, result.body);
+});
