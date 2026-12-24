@@ -2,7 +2,8 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { resolve } from "node:path";
 import { z } from "zod";
-import { auth, protect, db } from "./auth.js";
+import { auth, protect } from "./auth.js";
+import { db } from "./db.js";
 
 export const app = express();
 import { handleError, requireJson } from "./middleware/http.js";

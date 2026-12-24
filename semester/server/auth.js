@@ -1,12 +1,10 @@
-import "dotenv/config";
 import { randomBytes } from "node:crypto";
-import { PrismaClient } from "@prisma/client";
+import { db } from "./db.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { Router } from "express";
 import { z } from "zod";
 
-export const db = new PrismaClient();
 export const auth = Router();
 const secret = process.env.JWT_SECRET || randomBytes(32);
 const cookie = { httpOnly: true, sameSite: "strict", path: "/api" };

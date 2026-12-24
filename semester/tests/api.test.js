@@ -12,7 +12,7 @@ execFileSync(process.execPath, [
   "deploy",
 ]);
 const { app } = await import("../server/app.js");
-const { db } = await import("../server/auth.js");
+const { db } = await import("../server/db.js");
 
 test("Права владельца, другого пользователя и администратора", async (t) => {
   const a = request.agent(app),
