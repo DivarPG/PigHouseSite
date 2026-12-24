@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useNavigate } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
-import { House } from "lucide-react";
 import { api, useSession } from "./session";
 export type Place = {
   id: string;
@@ -32,26 +31,28 @@ export function Places() {
     navigate("/places");
   };
   return (
-    <main className="catalog">
-      <section>
-        <h1>Домики</h1>
-        <Link className="primary" to="/places/new">
+    <main className="container catalog section">
+      <h1>Домики хрюш</h1>
+      <div className="catalog-actions">
+        <Link className="btn" to="/places/new">
           Добавить домик
         </Link>
-      </section>
+      </div>
       {!places && !error && <p>Загрузка…</p>}
       {error && (!places || (!remove && !form)) && <p role="alert">{error}</p>}
       {places?.length === 0 && <p className="empty">Пока нет домиков</p>}
       {places && placeId && !edit && <p role="alert">Домик не найден</p>}
       <div className="grid">
         {places?.map((p) => (
-          <article key={p.id}>
-            <House />
+          <article className="card" key={p.id}>
             <h2>
               <Link to={"/places/" + p.id}>{p.name}</Link>
             </h2>
+            <dl className="facts">
+              <dt>Количество хрюш</dt>
+              <dd>{p._count.pigs}</dd>
+            </dl>
             <p>{p.description}</p>
-            <p>Хрюш в домике — {p._count.pigs}</p>
             {user?.role === "ADMIN" && <small>{p.owner.email}</small>}
             <footer>
               <Link to={"/places/" + p.id + "/edit"}>Редактировать</Link>
@@ -140,7 +141,7 @@ export function Places() {
                   <Dialog.Close type="button" disabled={busy}>
                     Отменить
                   </Dialog.Close>
-                  <button className="primary" disabled={busy}>
+                  <button className="btn" disabled={busy}>
                     {remove ? "Удалить" : "Сохранить"}
                   </button>
                 </footer>

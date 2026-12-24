@@ -6,12 +6,12 @@ import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Search, Pencil, Trash2 } from "lucide-react";
 import { Provider, useSession, Login, api } from "./session";
 import { Editor, type Action, type Pig } from "./Editor";
 import "./base.css";
-import "./catalog.css";
 import "./theme.css";
+import "./catalog.css";
 
 function Catalog() {
   const { placeId, pigId } = useParams();
@@ -73,7 +73,7 @@ function Catalog() {
         )))
   )
     return (
-      <main className="catalog">
+      <main className="container catalog section">
         <p role="alert">Запись не найдена</p>
         <Link to="/pigs">Все хрюши</Link>
       </main>
@@ -81,28 +81,27 @@ function Catalog() {
   const admin = user?.role === "ADMIN";
   return (
     <>
-      <main className="catalog">
+      <main className="container catalog section">
         {(placeId || pigId) && (
           <Link to={pigId ? base : "/places"}>
             ← {pigId ? "К списку" : "Все домики"}
           </Link>
         )}
-        <section>
-          <h1>
-            {pigId
-              ? "Карточка хрюши"
-              : (place?.name ?? (admin ? "Все хрюши" : "Мои хрюши"))}
-          </h1>
+        <h1>
+          {pigId
+            ? "Карточка хрюши"
+            : (place?.name ?? (admin ? "Все хрюши" : "Мои хрюши"))}
+        </h1>
+        <div className="catalog-actions">
           <button
             hidden={!!pigId}
-            className="primary"
+            className="btn"
             disabled={!items}
             onClick={() => setAction({ mode: "add" })}
           >
-            <Plus />
             Добавить хрюшу
           </button>
-        </section>
+        </div>
         {place && !pigId && <p>{place.description}</p>}
         <div className="row" hidden={!!pigId}>
           <span className="control">
@@ -110,7 +109,7 @@ function Catalog() {
             <input
               aria-label="Поиск"
               type="search"
-              placeholder="Кличка, окрас или описание"
+              placeholder="Кличка, окрас, описание"
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
@@ -145,31 +144,30 @@ function Catalog() {
         )}
         <div className="grid">
           {list?.map((p) => (
-            <article key={p.id}>
-              <div className="row">
-                <PigArt width={66} />
-                <div>
-                  <h2>
-                    {pigId ? (
-                      p.name
-                    ) : (
-                      <Link
-                        to={
-                          (p.placeId ? "/places/" + p.placeId : "") +
-                          "/pigs/" +
-                          p.id
-                        }
-                      >
-                        {p.name}
-                      </Link>
-                    )}
-                  </h2>
-                  {p.color}
-                </div>
-              </div>
-              <div className="stats">
-                {p.ageMonths} мес.　·　{p.weightKg} кг
-              </div>
+            <article className="card" key={p.id}>
+              <h2>
+                {pigId ? (
+                  p.name
+                ) : (
+                  <Link
+                    to={
+                      (p.placeId ? "/places/" + p.placeId : "") +
+                      "/pigs/" +
+                      p.id
+                    }
+                  >
+                    {p.name}
+                  </Link>
+                )}
+              </h2>
+              <dl className="facts">
+                <dt>Возраст</dt>
+                <dd>{p.ageMonths} мес.</dd>
+                <dt>Вес</dt>
+                <dd>{p.weightKg} кг</dd>
+                <dt>Окрас</dt>
+                <dd>{p.color}</dd>
+              </dl>
               {p.place && (
                 <p>
                   Домик «<Link to={"/places/" + p.placeId}>{p.place.name}</Link>
@@ -241,7 +239,7 @@ function App() {
   const { user } = useSession();
   return (
     <>
-      {!["/login", "/register"].includes(location.pathname) && <Header />}
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
@@ -308,8 +306,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer className="site-footer">
-        <Link to="/">© 2026 Хрюшин дом</Link>
-        <Link to="/#faq">Вопросы</Link>
+        <p>© 2026 Хрюшин дом</p>
       </footer>
     </>
   );

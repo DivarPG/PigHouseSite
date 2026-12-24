@@ -1,5 +1,5 @@
 import { PigArt } from "./PigArt";
-import { ThemeToggle } from "./theme";
+
 import {
   createContext,
   useState,
@@ -101,12 +101,7 @@ export function Provider({ children }: { children: ReactNode }) {
   );
 }
 export function Brand() {
-  return (
-    <strong className="brand">
-      <PigArt width={44} />
-      Хрюшин дом
-    </strong>
-  );
+  return <strong>Хрюшин дом</strong>;
 }
 export function Login({ register = false }) {
   const location = useLocation();
@@ -115,92 +110,81 @@ export function Login({ register = false }) {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   return (
-    <main className="entry">
-      <aside>
-        <Link className="logo" to="/">
-          <Brand />
-        </Link>
-        <ThemeToggle />
-        <div className="sun" />
-        <div className="cloud" />
-        <div className="hill" />
-        <div className="field" />
-        <PigArt className="hero" />
-        <div className="flowers" aria-hidden>
-          ✿　 ✧　　　　✿
-        </div>
-      </aside>
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setBusy(true);
-          try {
-            setUser(
-              await api<User>(
-                register ? "auth/register" : "auth/login",
-                "POST",
-                Object.fromEntries(new FormData(e.currentTarget)),
-              ),
-            );
-          } catch (err) {
-            setError((err as Error).message);
-            setBusy(false);
-          }
-        }}
-      >
-        <h1>{register ? "Регистрация" : "Вход в аккаунт"}</h1>
-        <p>
-          {register
-            ? "Создайте свой каталог хрюш."
-            : "Войдите, чтобы открыть свой каталог хрюш."}
-        </p>
-        <label>
-          Электронная почта
+    <main className="container entry">
+      <section className="hero">
+        <PigArt className="hero__art" />
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            try {
+              setUser(
+                await api<User>(
+                  register ? "auth/register" : "auth/login",
+                  "POST",
+                  Object.fromEntries(new FormData(e.currentTarget)),
+                ),
+              );
+            } catch (err) {
+              setError((err as Error).message);
+              setBusy(false);
+            }
+          }}
+        >
+          <h1>{register ? "Регистрация" : "Вход в аккаунт"}</h1>
+          <p>
+            {register
+              ? "Создайте свой каталог хрюш."
+              : "Войдите, чтобы открыть свой каталог хрюш."}
+          </p>
+          <label>
+            Электронная почта
+            <span className="control">
+              <Mail />
+              <input
+                autoComplete="email"
+                placeholder="name@example.com"
+                name="email"
+                type="email"
+                required
+                maxLength={254}
+              />
+            </span>
+          </label>
+          <label htmlFor="password">Пароль</label>
           <span className="control">
-            <Mail />
+            <LockKeyhole />
             <input
-              autoComplete="email"
-              placeholder="name@example.com"
-              name="email"
-              type="email"
+              id="password"
+              autoComplete={register ? "new-password" : "current-password"}
+              placeholder="Минимум 8 символов"
+              name="password"
+              type={show ? "text" : "password"}
+              minLength={8}
               required
-              maxLength={254}
             />
+            <button
+              type="button"
+              className="icon"
+              aria-label={show ? "Скрыть пароль" : "Показать пароль"}
+              onClick={() => setShow(!show)}
+            >
+              {show ? <EyeOff /> : <Eye />}
+            </button>
           </span>
-        </label>
-        <label htmlFor="password">Пароль</label>
-        <span className="control">
-          <LockKeyhole />
-          <input
-            id="password"
-            autoComplete={register ? "new-password" : "current-password"}
-            placeholder="Минимум 8 символов"
-            name="password"
-            type={show ? "text" : "password"}
-            minLength={8}
-            required
-          />
-          <button
-            type="button"
-            className="icon"
-            aria-label={show ? "Скрыть пароль" : "Показать пароль"}
-            onClick={() => setShow(!show)}
-          >
-            {show ? <EyeOff /> : <Eye />}
+          {error && <p role="alert">{error}</p>}
+          <button className="btn" disabled={busy}>
+            {busy ? "Подождите…" : register ? "Создать аккаунт" : "Войти"}
+            <ArrowRight />
           </button>
-        </span>
-        {error && <p role="alert">{error}</p>}
-        <button className="primary" disabled={busy}>
-          {busy ? "Подождите…" : register ? "Создать аккаунт" : "Войти"}
-          <ArrowRight />
-        </button>
-        <div className="account-link">
-          {register ? "Уже есть аккаунт? " : "Нет аккаунта? "}
-          <Link state={location.state} to={register ? "/login" : "/register"}>
-            {register ? "Войти" : "Зарегистрироваться"}
-          </Link>
-        </div>
-      </form>
+          <div className="account-link">
+            {register ? "Уже есть аккаунт? " : "Нет аккаунта? "}
+            <Link state={location.state} to={register ? "/login" : "/register"}>
+              {register ? "Войти" : "Зарегистрироваться"}
+            </Link>
+          </div>
+        </form>
+      </section>
     </main>
   );
 }

@@ -22,13 +22,13 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme"
+      className="theme-toggle-btn"
       title={dark ? "Светлая тема" : "Тёмная тема"}
       aria-label="Переключить тему"
       aria-pressed={dark}
       onClick={() => setDark(!dark)}
     >
-      {dark ? <Sun /> : <Moon />}
+      {dark ? <Moon /> : <Sun />}
     </button>
   );
 }

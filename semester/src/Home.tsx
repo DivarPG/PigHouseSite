@@ -1,7 +1,7 @@
 import { PigArt } from "./PigArt";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { ThemeToggle } from "./theme";
 import { Brand, useSession, api } from "./session";
 const facts = [
@@ -31,21 +31,24 @@ export function Header() {
   const [failed, setFailed] = useState(false);
   return (
     <header>
-      <nav>
+      <nav className="site-header" aria-label="Основная навигация">
         <Link className="logo" to="/">
           <Brand />
         </Link>
-        <div className="links">
+        <div className="site-nav">
           <Link to="/pigs">Хрюши</Link>
           <Link to="/places">Домики</Link>
           <Link to="/#faq">Вопросы</Link>
         </div>
-        <span>
-          {user?.email} {user?.role === "ADMIN" && "· ADMIN"}
-        </span>
+        {user && (
+          <span className="account" title={user.email}>
+            {user.email} {user.role === "ADMIN" && "· ADMIN"}
+          </span>
+        )}
         <ThemeToggle />
         {user ? (
           <button
+            className="sign"
             onClick={async () => {
               try {
                 await api("auth/logout", "POST", {});
@@ -59,7 +62,9 @@ export function Header() {
             Выйти
           </button>
         ) : (
-          <Link to="/login">Войти</Link>
+          <Link className="sign" to="/login">
+            Войти
+          </Link>
         )}
       </nav>
       {failed && (
@@ -79,56 +84,72 @@ export function Home() {
     else window.scrollTo(0, 0);
   }, [location]);
   return (
-    <main className="catalog home">
-      <section className="intro">
+    <main className="container">
+      <section className="hero intro">
         <div>
           <h1>Всё о хрюшах</h1>
           <p>
             Мини-пиги умные, чистоплотные и очень любопытные. Знакомьтесь с ними
             поближе.
           </p>
-          <Link className="primary" to="/pigs">
+          <Link className="btn" to="/pigs">
             Смотреть хрюш
           </Link>
         </div>
-        <PigArt />
+        <PigArt className="hero__art" />
       </section>
-      <h2>Интересно знать</h2>
-      <div className="carousel">
-        <button
-          aria-label="Предыдущий слайд"
-          onClick={() => setIndex((index + facts.length - 1) % facts.length)}
-        >
-          <ChevronLeft />
-        </button>
-        <div aria-live="polite">
-          <h3>{facts[index][0]}</h3>
-          <p>{facts[index][1]}</p>
-        </div>
-        <button
-          aria-label="Следующий слайд"
-          onClick={() => setIndex((index + 1) % facts.length)}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-      <div className="dots">
-        {facts.map(([name], i) => (
+      <section className="section">
+        <h2>Интересно знать</h2>
+        <div className="carousel">
           <button
-            key={name}
-            aria-label={"Слайд " + (i + 1)}
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-          />
-        ))}
-      </div>
-      <h2 id="faq">Частые вопросы</h2>
-      {questions.map(([q, a]) => (
-        <details key={q}>
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </details>
-      ))}
+            className="carousel-btn prev"
+            aria-label="Предыдущий слайд"
+            onClick={() => setIndex((index + facts.length - 1) % facts.length)}
+          >
+            <ChevronLeft />
+          </button>
+          <div className="carousel-slide" aria-live="polite">
+            <div className="slide-text">
+              <strong>{facts[index][0]}</strong>
+              <span>{facts[index][1]}</span>
+            </div>
+          </div>
+          <button
+            className="carousel-btn next"
+            aria-label="Следующий слайд"
+            onClick={() => setIndex((index + 1) % facts.length)}
+          >
+            <ChevronRight />
+          </button>
+          <div className="carousel-pagination">
+            {facts.map(([name], i) => (
+              <button
+                className={
+                  i === index ? "pagination-dot active" : "pagination-dot"
+                }
+                key={name}
+                aria-label={"Слайд " + (i + 1)}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="faq" className="section">
+        <h2>Частые вопросы</h2>
+        <div className="accordion">
+          {questions.map(([q, a]) => (
+            <details className="accordion-item" key={q}>
+              <summary className="accordion-header">
+                {q}
+                <ChevronDown className="accordion-icon" />
+              </summary>
+              <p className="accordion-content">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
