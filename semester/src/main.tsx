@@ -6,7 +6,7 @@ import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Search, Pencil, Trash2 } from "lucide-react";
+import { ChevronDown, Search, Pencil, Trash2 } from "lucide-react";
 import { Provider, useSession, Login, api } from "./session";
 import { Editor, type Action, type Pig } from "./Editor";
 import "./base.css";
@@ -114,15 +114,18 @@ function Catalog() {
               onChange={(e) => setInput(e.target.value)}
             />
           </span>
-          <select
-            aria-label="Сортировка"
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-          >
-            <option value="latest">Сначала новые</option>
-            <option value="name">По кличке</option>
-            <option value="age">По возрасту</option>
-          </select>
+          <div className="sort-field">
+            <select
+              aria-label="Сортировка"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="latest">Сначала новые</option>
+              <option value="name">По кличке</option>
+              <option value="age">По возрасту</option>
+            </select>
+            <ChevronDown aria-hidden="true" size={20} />
+          </div>
         </div>
         {error && (
           <div role="alert">
