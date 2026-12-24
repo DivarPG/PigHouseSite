@@ -1,3 +1,4 @@
+import type { Place } from "./Places";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useState } from "react";
 import { api } from "./session";
@@ -5,6 +6,10 @@ export type Pig = {
   id: string;
   name: string;
   color: string;
+  userId: string;
+  placeId: string | null;
+  place: { name: string } | null;
+  distinctiveMark: string;
   ageMonths: number;
   weightKg: number;
   description: string;
@@ -14,10 +19,14 @@ export type Action = { mode: "add" } | { mode: "edit" | "delete"; pig: Pig };
 
 export function Editor({
   action,
+  places,
+  placeId,
   close,
   update,
 }: {
   action: Action;
+  places: Place[];
+  placeId?: string;
   close: () => void;
   update: (item: Pig, remove: boolean) => void;
 }) {
@@ -62,6 +71,7 @@ export function Editor({
                     pig ? "PUT" : "POST",
                     {
                       ...values,
+                      placeId: values.placeId || null,
                       ageMonths: Number(values.ageMonths),
                       weightKg: Number(values.weightKg),
                     },
@@ -124,6 +134,30 @@ export function Editor({
                     />
                   </label>
                 </div>
+                <label>
+                  Особая примета
+                  <input
+                    name="distinctiveMark"
+                    maxLength={120}
+                    defaultValue={pig?.distinctiveMark}
+                  />
+                </label>
+                <label>
+                  Домик
+                  <select
+                    name="placeId"
+                    defaultValue={pig?.placeId ?? placeId ?? ""}
+                  >
+                    <option value="">Без домика</option>
+                    {places
+                      .filter((x) => !pig || x.userId === pig.userId)
+                      .map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
                 <label>
                   Описание
                   <textarea

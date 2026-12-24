@@ -1,6 +1,6 @@
 import { Header, Home } from "./Home";
-import { Places } from "./Places";
-import { Link, useLocation } from "react-router-dom";
+import { Places, type Place } from "./Places";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import "./theme.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -12,6 +12,12 @@ import "./base.css";
 import "./catalog.css";
 
 function Catalog() {
+  const { placeId, pigId } = useParams();
+  const navigate = useNavigate();
+  const path = useLocation().pathname;
+  const base = placeId ? "/places/" + placeId : "/";
+  const [places, setPlaces] = useState<Place[]>([]);
+  const place = places.find((x) => x.id === placeId);
   const { user } = useSession();
   const [items, setItems] = useState<Pig[]>();
   const [error, setError] = useState("");
@@ -30,25 +36,63 @@ function Catalog() {
   }, [input]);
   function load() {
     setError("");
-    api<Pig[]>("pigs")
-      .then(setItems)
+    Promise.all([api<Pig[]>("pigs"), api<Place[]>("places")])
+      .then(([pigs, houses]) => {
+        setPlaces(houses);
+        setItems(pigs);
+        const selected = pigs.find(
+          (p) => p.id === pigId && p.placeId === placeId,
+        );
+        if (path.endsWith("/new") && houses.some((x) => x.id === placeId))
+          setAction({ mode: "add" });
+        if (path.endsWith("/edit") && selected)
+          setAction({ mode: "edit", pig: selected });
+      })
       .catch((err) => setError(err.message));
   }
   useEffect(load, []);
-  const list = items?.filter((p) =>
-    [p.name, p.color, p.description].some((s) =>
-      s.toLowerCase().includes(query),
-    ),
-  );
+  const list = items
+    ?.filter(
+      (p) => (!placeId || p.placeId === placeId) && (!pigId || p.id === pigId),
+    )
+    .filter((p) =>
+      [p.name, p.color, p.description].some((s) =>
+        s.toLowerCase().includes(query),
+      ),
+    );
   if (sort === "name") list?.sort((a, b) => a.name.localeCompare(b.name, "ru"));
   if (sort === "age") list?.sort((a, b) => a.ageMonths - b.ageMonths);
+  if (
+    items &&
+    ((placeId && !place) ||
+      (pigId &&
+        !items.some(
+          (x) => x.id === pigId && (!placeId || x.placeId === placeId),
+        )))
+  )
+    return (
+      <main className="catalog">
+        <p role="alert">Запись не найдена</p>
+        <Link to="/">Все хрюши</Link>
+      </main>
+    );
   const admin = user?.role === "ADMIN";
   return (
     <>
       <main className="catalog">
+        {(placeId || pigId) && (
+          <Link to={pigId ? base : "/places"}>
+            ← {pigId ? "К списку" : "Все домики"}
+          </Link>
+        )}
         <section>
-          <h1>{admin ? "Все хрюши" : "Мои хрюши"}</h1>
+          <h1>
+            {pigId
+              ? "Карточка хрюши"
+              : (place?.name ?? (admin ? "Все хрюши" : "Мои хрюши"))}
+          </h1>
           <button
+            hidden={!!pigId}
             className="primary"
             disabled={!items}
             onClick={() => setAction({ mode: "add" })}
@@ -57,7 +101,8 @@ function Catalog() {
             Добавить хрюшу
           </button>
         </section>
-        <div className="row">
+        {place && !pigId && <p>{place.description}</p>}
+        <div className="row" hidden={!!pigId}>
           <span className="control">
             <Search />
             <input
@@ -102,13 +147,36 @@ function Catalog() {
               <div className="row">
                 <img width="66" alt="" src="/pig.svg" />
                 <div>
-                  <h2>{p.name}</h2>
+                  <h2>
+                    {pigId ? (
+                      p.name
+                    ) : (
+                      <Link
+                        to={
+                          (p.placeId ? "/places/" + p.placeId : "") +
+                          "/pigs/" +
+                          p.id
+                        }
+                      >
+                        {p.name}
+                      </Link>
+                    )}
+                  </h2>
                   {p.color}
                 </div>
               </div>
               <div className="stats">
                 {p.ageMonths} мес.　·　{p.weightKg} кг
               </div>
+              {p.place && (
+                <p>
+                  Домик «<Link to={"/places/" + p.placeId}>{p.place.name}</Link>
+                  »
+                </p>
+              )}
+              {pigId && (
+                <p>Особая примета — {p.distinctiveMark || "Не указана"}</p>
+              )}
               <p>{p.description}</p>
               <footer>
                 <small>{admin && p.owner.email}</small>
@@ -133,8 +201,16 @@ function Catalog() {
         {action && (
           <Editor
             action={action}
-            close={() => setAction(undefined)}
+            places={places}
+            placeId={placeId}
+            close={() => {
+              setAction(undefined);
+              if (path.endsWith("/edit") || path.endsWith("/new"))
+                navigate(base, { replace: true });
+            }}
             update={(p, remove) => {
+              if (pigId && (remove || (placeId && p.placeId !== placeId)))
+                navigate(base);
               setItems((old) =>
                 remove
                   ? old?.filter((x) => x.id !== p.id)
@@ -181,12 +257,26 @@ function App() {
             )
           }
         />
-        <Route
-          path="/"
-          element={
-            user ? <Catalog key={user.id} /> : <Navigate to="/login" replace />
-          }
-        />
+        {[
+          "/",
+          "/places/:placeId",
+          "/places/:placeId/pigs/new",
+          "/places/:placeId/pigs/:pigId/edit",
+          "/places/:placeId/pigs/:pigId",
+          "/pigs/:pigId",
+        ].map((path) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              user ? (
+                <Catalog key={user.id + location.pathname} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+        ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer className="site-footer">

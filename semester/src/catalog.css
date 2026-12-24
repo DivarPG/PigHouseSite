@@ -260,3 +260,13 @@ article footer {
     display: none;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.catalog > a:first-child {
+  display: inline-block;
+  margin-top: 24px;
+}
+.modal label {
+  margin-top: 12px;
+}
