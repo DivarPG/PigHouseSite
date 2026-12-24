@@ -86,3 +86,26 @@ test("Узкий экран, ошибки ввода и сохранение ф�
   await page.getByText("Сохранить").click();
   await expect(page.getByRole("article")).toContainText("Новое описание");
 });
+test("Завершение сеанса при загрузке домиков и возврат после входа", async ({
+  page,
+}) => {
+  const email = crypto.randomUUID() + "@example.org";
+  const password = "test-password";
+  await expect(
+    await page.request.post("/api/auth/register", {
+      data: { email, password },
+    }),
+  ).toBeOK();
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Выйти" })).toBeVisible();
+  await expect(
+    await page.request.post("/api/auth/logout", { data: {} }),
+  ).toBeOK();
+  await page.getByRole("link", { name: "Домики" }).click();
+  await expect(page).toHaveURL(/login$/);
+  await page.getByLabel("Электронная почта").fill(email);
+  await page.getByLabel("Пароль", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(page).toHaveURL(/places$/);
+  await expect(page.getByText("Пока нет домиков")).toBeVisible();
+});
