@@ -1,17 +1,9 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import { z } from "zod";
+import { credentials } from "../schemas.js";
 import { db } from "../db.js";
 import { startSession, endSession, protect } from "../sessions.js";
 export const auth = Router();
-const credentials = z.strictObject({
-  email: z.string().trim().toLowerCase().max(254).email(),
-  password: z
-    .string()
-    .min(8)
-    .refine((value) => Buffer.byteLength(value) <= 72),
-});
-
 function validateCredentials(req, res, next) {
   const parsed = credentials.safeParse(req.body);
   if (!parsed.success)
