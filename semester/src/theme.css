@@ -1,3 +1,112 @@
+:root {
+  color-scheme: light;
+  --page-max: 60rem;
+
+  /* --- Размеры и отступы --- */
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+  --content-max: 45rem;
+  --target: 3rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1rem;
+
+  /* --- Анимация --- */
+  --motion: 0.25s ease;
+  --color-transition:
+    background-color var(--motion), color var(--motion),
+    border-color var(--motion);
+
+  /* --- Цвета: светлая тема --- */
+  --primary: rgb(143 74 76);
+  --on-primary: rgb(255 255 255);
+  --primary-container: rgb(255 218 217);
+  --on-primary-container: rgb(115 51 54);
+
+  --secondary: rgb(119 86 86);
+  --on-secondary: rgb(255 255 255);
+  --secondary-container: rgb(255 218 217);
+  --on-secondary-container: rgb(93 63 63);
+
+  --tertiary: rgb(117 90 47);
+  --on-tertiary: rgb(255 255 255);
+  --tertiary-container: rgb(255 221 175);
+  --on-tertiary-container: rgb(91 66 26);
+
+  --error: rgb(186 26 26);
+  --on-error: rgb(255 255 255);
+  --error-container: rgb(255 218 214);
+  --on-error-container: rgb(147 0 10);
+
+  --background: rgb(255 248 247);
+  --on-background: rgb(34 25 25);
+  --surface: rgb(255 248 247);
+  --on-surface: rgb(34 25 25);
+  --surface-variant: rgb(244 221 221);
+  --on-surface-variant: rgb(82 67 67);
+
+  --surface-container-lowest: rgb(255 255 255);
+  --surface-container-low: rgb(255 240 240);
+  --surface-container: rgb(252 234 233);
+  --surface-container-high: rgb(246 228 227);
+  --surface-container-highest: rgb(240 222 222);
+
+  --outline: rgb(133 115 115);
+  --outline-variant: rgb(215 193 193);
+
+  --shadow: rgb(0 0 0);
+  --scrim: rgb(0 0 0);
+
+  --inverse-surface: rgb(56 46 46);
+  --inverse-on-surface: rgb(255 237 236);
+  --inverse-primary: rgb(255 179 180);
+}
+
+.dark-mode {
+  color-scheme: dark;
+
+  --primary: rgb(255 179 180);
+  --on-primary: rgb(86 29 33);
+  --primary-container: rgb(115 51 54);
+  --on-primary-container: rgb(255 218 217);
+
+  --secondary: rgb(230 189 188);
+  --on-secondary: rgb(68 41 42);
+  --secondary-container: rgb(93 63 63);
+  --on-secondary-container: rgb(255 218 217);
+
+  --tertiary: rgb(229 193 141);
+  --on-tertiary: rgb(66 44 5);
+  --tertiary-container: rgb(91 66 26);
+  --on-tertiary-container: rgb(255 221 175);
+
+  --error: rgb(255 180 171);
+  --on-error: rgb(105 0 5);
+  --error-container: rgb(147 0 10);
+  --on-error-container: rgb(255 218 214);
+
+  --background: rgb(26 17 17);
+  --on-background: rgb(240 222 222);
+  --surface: rgb(26 17 17);
+  --on-surface: rgb(240 222 222);
+  --surface-variant: rgb(82 67 67);
+  --on-surface-variant: rgb(215 193 193);
+
+  --surface-container-lowest: rgb(20 12 12);
+  --surface-container-low: rgb(34 25 25);
+  --surface-container: rgb(39 29 29);
+  --surface-container-high: rgb(50 40 39);
+  --surface-container-highest: rgb(61 50 50);
+
+  --outline: rgb(160 140 140);
+  --outline-variant: rgb(82 67 67);
+
+  --shadow: rgb(0 0 0);
+  --scrim: rgb(0 0 0);
+
+  --inverse-surface: rgb(240 222 222);
+  --inverse-on-surface: rgb(56 46 46);
+  --inverse-primary: rgb(143 74 76);
+}
+
 .theme {
   padding: 10px;
   border-radius: 50%;
@@ -19,38 +128,112 @@
     padding-left: 12px;
   }
 }
-.dark-mode {
-  color-scheme: dark;
-  background: #211a20;
+
+.pig-art {
+  height: auto;
+  flex: none;
 }
-.dark-mode body {
-  background: #211a20;
-  color: #fff0ee;
+body {
+  background: var(--background);
+  color: var(--on-background);
 }
-.dark-mode :is(header, .entry, article, .modal, .empty, details, .carousel) {
-  background: #34282f;
-  border-color: #55454d;
+header,
+.entry,
+article,
+.modal,
+.empty,
+details,
+.carousel {
+  background: var(--surface-container-lowest);
+  border-color: var(--outline-variant);
 }
-.dark-mode :is(button, input, textarea, select, .control) {
-  background: #493640;
-  color: #fff0ee;
-  border-color: #846875;
+.intro,
+.dark-mode .intro {
+  background: var(--surface-container-low);
 }
-.dark-mode .control input {
+button,
+input,
+textarea,
+select,
+.control {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+.control input {
+  color: inherit;
   background: transparent;
 }
-.dark-mode :is(p, .account-link, small, .control) {
-  color: #dfc7cf;
+p,
+.account-link,
+small,
+.icon,
+input::placeholder,
+textarea::placeholder {
+  color: var(--on-surface-variant);
 }
-.dark-mode input::placeholder {
-  color: #d7bfc6;
+.primary,
+a.primary {
+  background: var(--primary);
+  color: var(--on-primary);
 }
-.dark-mode :is(.primary, button.primary) {
-  background: #ffb1be;
-  color: #561b33;
+.stats,
+a {
+  color: var(--primary);
 }
-.dark-mode :is(.stats, a, [role="alert"]) {
-  color: #ffb1be;
+[role="alert"] {
+  color: var(--error);
+}
+.icon:hover,
+.dots button {
+  background-color: var(--primary-container);
+}
+.dots button[aria-pressed="true"] {
+  background-color: var(--primary);
+}
+article footer {
+  border-color: var(--outline-variant);
+}
+article .pig-art {
+  background: var(--surface-container);
+}
+article:nth-child(3n + 2) .pig-art {
+  background: var(--tertiary-container);
+}
+article:nth-child(3n) .pig-art {
+  background: var(--secondary-container);
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .intro .pig-art {
+    display: block;
+    width: 145px;
+    max-width: 100%;
+    justify-self: center;
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .pig-art *,
+  button,
+  .intro,
+  header,
+  article,
+  details,
+  .carousel {
+    transition:
+      var(--color-transition),
+      fill 0.25s,
+      stroke 0.25s;
+  }
 }
 .dark-mode .entry aside {
   background: linear-gradient(#352c48, #684459);
@@ -67,12 +250,6 @@
 }
 .dark-mode .field {
   background: #33453e;
-}
-.dark-mode article footer {
-  border-color: #55454d;
-}
-.dark-mode .icon:hover {
-  background: #704357;
 }
 .dark-mode .shade {
   background: #120a10aa;

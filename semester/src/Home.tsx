@@ -1,3 +1,4 @@
+import { PigArt } from "./PigArt";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
@@ -90,7 +91,7 @@ export function Home() {
             Смотреть хрюш
           </Link>
         </div>
-        <img src="/pig.svg" alt="" />
+        <PigArt />
       </section>
       <h2>Интересно знать</h2>
       <div className="carousel">

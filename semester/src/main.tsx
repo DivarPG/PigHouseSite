@@ -1,7 +1,8 @@
+import { PigArt } from "./PigArt";
 import { Header, Home } from "./Home";
 import { Places, type Place } from "./Places";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
-import "./theme.css";
+
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
@@ -10,6 +11,7 @@ import { Provider, useSession, Login, api } from "./session";
 import { Editor, type Action, type Pig } from "./Editor";
 import "./base.css";
 import "./catalog.css";
+import "./theme.css";
 
 function Catalog() {
   const { placeId, pigId } = useParams();
@@ -132,7 +134,7 @@ function Catalog() {
         {!items && !error && <p>Загрузка…</p>}
         {list?.length === 0 && (
           <div className="empty">
-            <img src="/pig.svg" width="130" alt="" />
+            <PigArt width={130} />
             <h2>{query ? "Ничего не найдено" : "Здесь пока нет хрюш"}</h2>
             <p>
               {query
@@ -145,7 +147,7 @@ function Catalog() {
           {list?.map((p) => (
             <article key={p.id}>
               <div className="row">
-                <img width="66" alt="" src="/pig.svg" />
+                <PigArt width={66} />
                 <div>
                   <h2>
                     {pigId ? (

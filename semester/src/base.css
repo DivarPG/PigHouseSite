@@ -49,7 +49,7 @@ button:disabled {
 .icon:hover {
   background: #fae3e7;
 }
-svg {
+svg:not(.pig-art) {
   width: 20px;
   height: 20px;
   flex: none;

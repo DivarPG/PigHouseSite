@@ -1,3 +1,4 @@
+import { PigArt } from "./PigArt";
 import { ThemeToggle } from "./theme";
 import {
   createContext,
@@ -102,7 +103,7 @@ export function Provider({ children }: { children: ReactNode }) {
 export function Brand() {
   return (
     <strong className="brand">
-      <img width="44" src="/pig.svg" alt="" />
+      <PigArt width={44} />
       Хрюшин дом
     </strong>
   );
@@ -124,7 +125,7 @@ export function Login({ register = false }) {
         <div className="cloud" />
         <div className="hill" />
         <div className="field" />
-        <img className="hero" alt="" src="/pig.svg" />
+        <PigArt className="hero" />
         <div className="flowers" aria-hidden>
           ✿　 ✧　　　　✿
         </div>
