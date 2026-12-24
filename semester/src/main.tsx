@@ -8,11 +8,13 @@ import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { ChevronDown, Search, Pencil, Trash2 } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { SessionProvider, useSession } from "./context/SessionProvider";
 import { api } from "./api/api";
 import { AuthPage } from "./pages/AuthPage";
-import { Editor, type Action, type Pig } from "./Editor";
+import { PigForm, type Action } from "./components/PigForm/PigForm";
+import { PigCard } from "./components/PigCard/PigCard";
+import type { Pig } from "./api/pig/pig.dto";
 import "./base.css";
 import "./theme.css";
 import "./catalog.css";
@@ -151,62 +153,17 @@ function Catalog() {
         )}
         <div className="grid">
           {list?.map((p) => (
-            <article className="card" key={p.id}>
-              <h2>
-                {pigId ? (
-                  p.name
-                ) : (
-                  <Link
-                    to={
-                      (p.placeId ? "/places/" + p.placeId : "") +
-                      "/pigs/" +
-                      p.id
-                    }
-                  >
-                    {p.name}
-                  </Link>
-                )}
-              </h2>
-              <dl className="facts">
-                <dt>Возраст</dt>
-                <dd>{p.ageMonths} мес.</dd>
-                <dt>Вес</dt>
-                <dd>{p.weightKg} кг</dd>
-                <dt>Окрас</dt>
-                <dd>{p.color}</dd>
-              </dl>
-              {p.place && (
-                <p>
-                  Домик «<Link to={"/places/" + p.placeId}>{p.place.name}</Link>
-                  »
-                </p>
-              )}
-              {pigId && (
-                <p>Особая примета — {p.distinctiveMark || "Не указана"}</p>
-              )}
-              <p>{p.description}</p>
-              <footer>
-                <small>{admin && p.owner.email}</small>
-                <button
-                  className="icon"
-                  aria-label="Редактировать"
-                  onClick={() => setAction({ mode: "edit", pig: p })}
-                >
-                  <Pencil />
-                </button>
-                <button
-                  className="icon"
-                  aria-label="Удалить"
-                  onClick={() => setAction({ mode: "delete", pig: p })}
-                >
-                  <Trash2 />
-                </button>
-              </footer>
-            </article>
+            <PigCard
+              key={p.id}
+              pig={p}
+              details={!!pigId}
+              onEdit={() => setAction({ mode: "edit", pig: p })}
+              onDelete={() => setAction({ mode: "delete", pig: p })}
+            />
           ))}
         </div>
         {action && (
-          <Editor
+          <PigForm
             action={action}
             places={places}
             placeId={placeId}
