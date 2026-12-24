@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 test("От регистрации до удаления карточки", async ({ page }) => {
   const email = crypto.randomUUID() + "@example.org";
   const field = (name) => page.getByLabel(name, { exact: true });

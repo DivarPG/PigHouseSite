@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 test("Темы, карусель и вопросы", async ({ page }, info) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/login");

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 
 async function openCatalog(page) {
   const email = crypto.randomUUID() + "@example.org";
